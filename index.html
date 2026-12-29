@@ -296,8 +296,8 @@ footer{padding:26px var(--pad-r) 26px var(--pad-l);display:flex;flex-wrap:wrap;g
 
   <div class="stats">
     <div>
-      <div class="stat-num">0.9557</div>
-      <div class="stat-label">Macro F1 · 27 PII types</div>
+      <div class="stat-num">0.9564</div>
+      <div class="stat-label">Micro F1 · 27 PII types</div>
     </div>
     <div>
       <div class="stat-num">0.9887</div>
@@ -367,18 +367,18 @@ footer{padding:26px var(--pad-r) 26px var(--pad-l);display:flex;flex-wrap:wrap;g
           <div class="card-body">
             <div class="kicker live"><span class="dot"></span><span>Live in production</span></div>
             <h3>PII Redaction API</h3>
-            <p>Three DeBERTa-v3 models (base, small, xsmall) fine-tuned on 27 PII entity types, served as a FastAPI service on Google Cloud Run with a custom domain and GitHub Actions pipelines for linting, type checks, tests and deployment. It ran on AWS ECS Fargate for over five months, then moved to Cloud Run, which scales to zero, to cut idle hosting costs.</p>
+            <p>Three DeBERTa-v3 models (base, small, xsmall) fine-tuned on 27 PII entity types. The small model (0.9497 test micro F1) is live as a FastAPI service on Google Cloud Run with a custom domain and GitHub Actions pipelines for linting, type checks, tests and deployment. It ran on AWS ECS Fargate for over five months, then moved to Cloud Run, which scales to zero, to cut idle hosting costs.</p>
           </div>
           <div class="metric">
-            <div class="metric-num">0.9557</div>
-            <div class="metric-label">Macro F1 · base</div>
+            <div class="metric-num">0.9564</div>
+            <div class="metric-label">Micro F1 · base</div>
           </div>
         </div>
         <div class="tags">
           <span>DeBERTa-v3</span><span>FastAPI</span><span>Docker</span><span>Cloud Run</span><span>ECS Fargate</span><span>GitHub Actions</span>
         </div>
         <ul class="detail" id="d0" hidden>
-          <li>Custom <code>WeightedTokenClassificationTrainer</code> with class-balanced cross-entropy for severe O-token imbalance; two-phase training (frozen backbone → full fine-tune) in bf16.</li>
+          <li>Two-phase training (frozen backbone → full fine-tune) in bf16. Later found and fixed a silent bug in the training code that disabled class weighting.</li>
           <li>Overlapping token chunking with sentence-aware boundary alignment and max-confidence overlap resolution, exposed through both a CLI and Pydantic-typed endpoints.</li>
           <li>API-key-authenticated endpoint plus a rate-limited public demo, with the key in Google Secret Manager.</li>
           <li>All three checkpoints published to the Hugging Face Hub with model cards covering per-entity F1, GPU latency and distribution-shift behavior.</li>
