@@ -287,7 +287,7 @@ footer{padding:26px var(--pad-r) 26px var(--pad-l);display:flex;flex-wrap:wrap;g
 
   <h1>Benyamin<br>Gidanian</h1>
 
-  <p class="lede">Applied ML/AI engineer in Los Angeles building end-to-end systems, from raw data to deployed, tested inference services. Now expanding into NLP, LLMs, RAG and MLOps, shipping a real project at each step.</p>
+  <p class="lede">Applied ML/AI engineer in Los Angeles building end-to-end systems, from raw data to deployed, tested inference services. Since August 2026, building customer-facing apps with AI features and taking them through cloud deployment and app store releases.</p>
 
   <div class="actions">
     <a class="btn btn-solid" href="mailto:bgidanian@gmail.com">bgidanian@gmail.com</a>
@@ -367,7 +367,7 @@ footer{padding:26px var(--pad-r) 26px var(--pad-l);display:flex;flex-wrap:wrap;g
           <div class="card-body">
             <div class="kicker live"><span class="dot"></span><span>Live in production</span></div>
             <h3>PII Redaction API</h3>
-            <p>Three DeBERTa-v3 models (base, small, xsmall) fine-tuned on 27 PII entity types, served as a FastAPI service on AWS ECS Fargate with a custom domain, Cloudflare TLS, and a GitHub Actions pipeline that lints, type-checks, tests, builds and deploys every push.</p>
+            <p>Three DeBERTa-v3 models (base, small, xsmall) fine-tuned on 27 PII entity types, served as a FastAPI service on Google Cloud Run with a custom domain and GitHub Actions pipelines for linting, type checks, tests and deployment. It ran on AWS ECS Fargate for over five months, then moved to Cloud Run, which scales to zero, to cut idle hosting costs.</p>
           </div>
           <div class="metric">
             <div class="metric-num">0.9557</div>
@@ -375,12 +375,12 @@ footer{padding:26px var(--pad-r) 26px var(--pad-l);display:flex;flex-wrap:wrap;g
           </div>
         </div>
         <div class="tags">
-          <span>DeBERTa-v3</span><span>FastAPI</span><span>Docker</span><span>ECS Fargate</span><span>Cloudflare</span><span>GitHub Actions</span>
+          <span>DeBERTa-v3</span><span>FastAPI</span><span>Docker</span><span>Cloud Run</span><span>ECS Fargate</span><span>GitHub Actions</span>
         </div>
         <ul class="detail" id="d0" hidden>
           <li>Custom <code>WeightedTokenClassificationTrainer</code> with class-balanced cross-entropy for severe O-token imbalance; two-phase training (frozen backbone → full fine-tune) in bf16.</li>
           <li>Overlapping token chunking with sentence-aware boundary alignment and max-confidence overlap resolution, exposed through both a CLI and Pydantic-typed endpoints.</li>
-          <li>API-key-authenticated endpoint plus a rate-limited public demo, with secrets in SSM Parameter Store.</li>
+          <li>API-key-authenticated endpoint plus a rate-limited public demo, with the key in Google Secret Manager.</li>
           <li>All three checkpoints published to the Hugging Face Hub with model cards covering per-entity F1, GPU latency and distribution-shift behavior.</li>
         </ul>
         <div class="card-links">
@@ -394,7 +394,7 @@ footer{padding:26px var(--pad-r) 26px var(--pad-l);display:flex;flex-wrap:wrap;g
       <article class="card rev">
         <div class="card-top">
           <div class="card-body">
-            <div class="kicker">In progress · RAG</div>
+            <div class="kicker">Hybrid search · 522k documents</div>
             <h3>Recipe Genome</h3>
             <p>Hybrid retrieval (BM25 + vector) over 522,517 recipes in Weaviate, embedded with BAAI/bge-small-en-v1.5 through a GPU-backed sidecar so index-time and query-time vectors come from the same model.</p>
           </div>
@@ -409,7 +409,7 @@ footer{padding:26px var(--pad-r) 26px var(--pad-l);display:flex;flex-wrap:wrap;g
         <ul class="detail" id="d3" hidden>
           <li>Audited the dataset and blanked ~196k copies of one boilerplate description so template text can’t pull unrelated recipes together in embedding space.</li>
           <li>Caught a silent failure where a capitalization mismatch left all 522k objects stored with no vectors.</li>
-          <li>Next: a retrieval eval harness (recall@10, MRR). No reranker until it shows the current setup falls short.</li>
+          <li>The indexing pipeline is built and tested; the FastAPI search endpoint is a prototype.</li>
         </ul>
         <div class="card-links">
           <button class="toggle" data-detail="d3" aria-expanded="false" aria-controls="d3">+ Full detail</button>
@@ -502,21 +502,21 @@ footer{padding:26px var(--pad-r) 26px var(--pad-l);display:flex;flex-wrap:wrap;g
     </div>
     <p class="intro rev">I set the specs, architecture, invariants and test requirements, and I reviewed and verified each change. Claude wrote the code.</p>
     <div class="mini-grid rev">
-      <div class="mini">
+      <a class="mini" href="https://hybete.bengid.dev" target="_blank" rel="noopener">
         <h3>Hybete</h3>
-        <p>Hybrid running and lifting app for iOS and Android: GPS runs, gym logging and multi-week plans, local-first with per-user Supabase sync under row-level security. An AI coach proposes changes into an inbox the user accepts or dismisses; an OAuth 2.1 MCP server lets users connect their own assistant.</p>
-        <div class="meta">FLUTTER · FASTAPI · SUPABASE · MCP · <b>170+ TESTS</b> · PRIVATE</div>
-      </div>
+        <p>Hybrid running and lifting app for iOS and Android: GPS runs, gym logging and multi-week plans, local-first with per-user Supabase sync under row-level security. An AI coach proposes changes into an inbox the user accepts or dismisses; an OAuth 2.1 MCP server lets users connect their own assistant. In closed testing on Google Play.</p>
+        <div class="meta">FLUTTER · FASTAPI · SUPABASE · MCP · <b>550+ TESTS</b> · WEBSITE ↗</div>
+      </a>
       <div class="mini">
         <h3>Invoicer</h3>
-        <p>Multi-tenant B2B invoicing and inventory SaaS for small wholesalers, covering the full buy-and-sell loop. FIFO costing on an append-only stock ledger with row locking; requirements recovered from a 1990s desktop ERP and 186k real documents.</p>
-        <div class="meta">DJANGO · POSTGRESQL · HTMX · <b>327 TESTS</b> · PRIVATE</div>
+        <p>Multi-tenant B2B invoicing and inventory SaaS for small wholesalers, covering the full buy-and-sell loop. FIFO costing on an append-only stock ledger with row locking; an MCP server lets an AI assistant draft orders and stock counts for a person to review. Live and in use at a family wholesale business.</p>
+        <div class="meta">DJANGO · POSTGRESQL · HTMX · MCP · <b>850+ TESTS</b> · PRIVATE</div>
       </div>
-      <a class="mini" href="https://github.com/ben-gid/mise" target="_blank" rel="noopener">
+      <div class="mini">
         <h3>Mise</h3>
-        <p>Recipe app that stores LLM-generated recipes as JSON validated against a JSON Schema. The import prompt embeds the live schema, so model output can’t drift from what the validator accepts.</p>
-        <div class="meta">FLUTTER · JSON SCHEMA ↗</div>
-      </a>
+        <p>AI recipe manager for iOS and Android that writes, adapts and imports recipes from a sentence, a link or a cookbook photo, checking each one against a JSON Schema before saving it. In closed testing on Google Play and submitted to the App Store in December 2026.</p>
+        <div class="meta">FLUTTER · FASTAPI · CLAUDE API · SUPABASE · <b>450+ TESTS</b> · PRIVATE</div>
+      </div>
       <a class="mini" href="https://github.com/ben-gid/Baker-s-Calculator" target="_blank" rel="noopener">
         <h3>Baker’s Calculator</h3>
         <p>Bread calculator rewritten around a pure-Dart domain layer: baker’s percentages, inverse flour solving for sourdough, scaling and backward-scheduled bake timelines. Every output of the original version is a golden test.</p>
@@ -543,7 +543,7 @@ footer{padding:26px var(--pad-r) 26px var(--pad-l);display:flex;flex-wrap:wrap;g
       </div>
       <div class="stack-cell">
         <div class="label">MLOps</div>
-        <div>W&amp;B / MLflow · Evidently AI · Model registry · Experiment tracking · FastAPI · Docker · AWS (ECR · ECS Fargate · SSM) · Cloudflare · GitHub Actions · Pytest · Ruff · Pyright · uv</div>
+        <div>W&amp;B / MLflow · Evidently AI · Model registry · Experiment tracking · FastAPI · Docker · Google Cloud (Cloud Run · Artifact Registry · Secret Manager) · AWS (ECR · ECS Fargate · SSM) · Cloudflare · GitHub Actions · Pytest · Ruff · Pyright · uv</div>
       </div>
       <div class="stack-cell">
         <div class="label">Data</div>
@@ -612,7 +612,7 @@ footer{padding:26px var(--pad-r) 26px var(--pad-l);display:flex;flex-wrap:wrap;g
       </div>
       <div>
         <div class="label">Now</div>
-        <div style="font-size:15.5px;line-height:1.6;color:rgba(236,234,229,.58);max-width:44ch">Building the Recipe Genome retrieval eval harness, and looking for ML and applied AI engineering roles.</div>
+        <div style="font-size:15.5px;line-height:1.6;color:rgba(236,234,229,.58);max-width:44ch">Taking Hybete and Mise through app store release, and looking for applied AI, ML engineering and backend roles.</div>
       </div>
     </div>
   </div>
@@ -677,7 +677,7 @@ footer{padding:26px var(--pad-r) 26px var(--pad-l);display:flex;flex-wrap:wrap;g
 
 <footer>
   <span>bengid.dev</span>
-  <span>Updated October 2026</span>
+  <span>Updated December 2026</span>
 </footer>
 
 <div class="dock" role="navigation" aria-label="Profiles">
