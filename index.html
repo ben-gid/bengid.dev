@@ -33,10 +33,8 @@ section { padding: clamp(5rem, 11vw, 9rem) var(--side); }
 .links a:not(.button) { padding: .6rem 0; }
 .button { display: inline-block; font: inherit; font-weight: 500; line-height: 1.25; padding: .95rem 1.6rem; border: 0; border-radius: 99rem; background: var(--ink); color: #fff; text-decoration: none; cursor: pointer; }
 .button.plain { background: #eceff3; color: var(--ink); }
-.button.plain[aria-pressed='true'] { background: var(--marker); }
 .button:hover { background: #2c3543; }
 .button.plain:hover { background: #dfe4eb; }
-.button.plain[aria-pressed='true']:hover { background: var(--marker); }
 .button:disabled { opacity: .55; cursor: default; }
 :focus-visible { outline: 3px solid #2f6fd6; outline-offset: 4px; }
 .skip { position: absolute; left: 1rem; top: -5rem; z-index: 2; }
@@ -59,7 +57,11 @@ header h1 { align-self: center; padding: 2rem 0; }
 .found .word { background: var(--marker); border-radius: .12em; padding: .04em .14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background .25s, color .25s; }
 .found .kind { display: block; font-size: max(.8125rem, .27em); font-weight: 400; letter-spacing: 0; line-height: 1.3; color: var(--sub); padding: .35em .5em 0; }
 .redacted .word { background: var(--ink); color: var(--ink); user-select: none; }
-.choices { display: flex; flex-wrap: wrap; gap: .75rem; }
+.choices { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.switch { display: flex; padding: .25rem; border-radius: 99rem; background: #eceff3; }
+.switch button { font: inherit; font-weight: 500; line-height: 1.25; color: var(--sub); padding: .7rem 1.25rem; border: 0; border-radius: 99rem; background: none; cursor: pointer; }
+.switch button:hover { color: var(--ink); }
+.switch [aria-pressed='true'] { background: var(--marker); color: var(--ink); }
 .status { min-height: 1.5em; margin: 1rem 0 0; max-width: none; }
 .try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2.5rem, 7vw, 7rem); margin-top: clamp(3rem, 6vw, 5rem); align-items: start; }
 label { display: block; font-weight: 500; margin-bottom: .75rem; }
@@ -168,9 +170,11 @@ textarea::placeholder { color: #667080; }
   <h2>This model finds personal details</h2>
   <p class="read" id="read">She lives at 742 Evergreen Terrace, Springfield, IL 62704.</p>
   <div class="choices">
-    <button class="button" type="button" id="redact">Redact it</button>
-    <button class="button plain" type="button" data-sample="0" aria-pressed="true">An address</button>
-    <button class="button plain" type="button" data-sample="1" aria-pressed="false">My introduction</button>
+    <div class="switch" role="group" aria-label="Example">
+      <button type="button" data-sample="0" aria-pressed="true">Address</button>
+      <button type="button" data-sample="1" aria-pressed="false">Introduction</button>
+    </div>
+    <button class="button" type="button" id="redact">Redact</button>
   </div>
   <p class="status" id="status" role="status">Saved output from the live model.</p>
   <div class="try">
@@ -196,8 +200,7 @@ textarea::placeholder { color: #667080; }
     <h2>Hybete</h2>
     <p class="lede">One app for people who run and lift.</p>
     <p>GPS runs, gym logging and training plans for iPhone and Android. Its AI coach suggests changes to your week, and nothing changes until you accept.</p>
-    <p>I set the specs, architecture and test requirements, and reviewed every change. Claude wrote the code. It has more than 550 tests and is in closed testing on Google Play.</p>
-    <p>I run three days a week and lift three.</p>
+    <p>I set the specs and often questioned the architecture or suggested changes to it. For much of the app, I asked for a feature and Claude built it. It has more than 550 tests and is in closed testing on Google Play.</p>
     <a class="button" href="https://hybete.bengid.dev">See Hybete</a>
   </div>
   <div class="stage" id="stage">
@@ -252,7 +255,7 @@ textarea::placeholder { color: #667080; }
       <p>For iPhone and Android, in closed testing on Google Play and submitted to the App Store in December 2026. More than 450 tests.</p>
     </div>
   </div>
-  <p>I built both the way I built Hybete: my specs and review, Claude’s code. Their code is private.</p>
+  <p>Claude wrote the code for both, as it did for Hybete. The code is private.</p>
 </section>
 
 <section id="more">
@@ -324,7 +327,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cover = on => {
     read.classList.toggle('redacted', on);
     read.querySelectorAll('.word').forEach(w => w.ariaHidden = on ? 'true' : null);
-    redact.textContent = on ? 'Show it again' : 'Redact it';
+    redact.textContent = on ? 'Show' : 'Redact';
   };
   const pick = n => { show(SAMPLES[n].text, SAMPLES[n].entities); status.textContent = SAMPLES[n].note; mark(n); };
   const mark = n => picks.forEach(b => b.ariaPressed = String(+b.dataset.sample === n));
