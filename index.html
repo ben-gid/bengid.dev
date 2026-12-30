@@ -3,911 +3,454 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Benyamin Gidanian — Applied ML/AI Engineer</title>
-<meta name="description" content="Applied ML/AI engineer in Los Angeles building end-to-end systems from raw data to deployed, tested inference services.">
-<meta property="og:title" content="Benyamin Gidanian — Applied ML/AI Engineer">
-<meta property="og:description" content="End-to-end ML systems, from raw data to deployed, tested inference services.">
+<title>Benyamin Gidanian, applied ML and AI engineer</title>
+<meta name="description" content="Applied ML and AI engineer in Los Angeles. I train models, put them into production and build the apps around them.">
+<meta property="og:title" content="Benyamin Gidanian, applied ML and AI engineer">
+<meta property="og:description" content="I train models, put them into production and build the apps around them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bengid.dev">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0b'/><circle cx='16' cy='16' r='6' fill='%235ed3d8'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://bengid.dev/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ffdf5c'/><rect x='6' y='12' width='20' height='8' rx='2' fill='%2311151c'/></svg>">
+<link rel="preload" href="assets/sora-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{
-  --bg:#0a0a0b;
-  --fg:#eceae5;
-  --accent:oklch(0.82 0.12 195);
-  --lift:oklch(0.76 0.13 300);
-  --mono:'JetBrains Mono',ui-monospace,monospace;
-  --line:rgba(236,234,229,.09);
-  --pad-l:96px;
-  --pad-r:40px;
+@font-face { font-family: Sora; font-weight: 400; font-display: swap; src: url(assets/sora-400.woff2) format('woff2'); }
+@font-face { font-family: Sora; font-weight: 500; font-display: swap; src: url(assets/sora-500.woff2) format('woff2'); }
+@property --turn { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+
+/* Hybete's sibling: same typeface, two weights, one filled button a screen. Its own: ink on white, and a yellow marker. */
+:root { color-scheme: light; --ink: #11151c; --sub: #525b69; --line: #dde1e8; --marker: #ffdf5c; --side: clamp(1.375rem, 6vw, 6rem); }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: #fff; color: var(--ink); font: 400 1.125rem/1.5 Sora, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -.045em; line-height: 1.04; text-wrap: balance; }
+h1 { font-size: min(18.6vw, 36svh); line-height: .92; letter-spacing: -.06em; margin-left: -.05em; }
+h2 { font-size: clamp(2.375rem, 5.4vw, 5rem); }
+p { color: var(--sub); max-width: 34em; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+section { padding: clamp(5rem, 11vw, 9rem) var(--side); }
+.lede { font-size: clamp(1.1875rem, 1.7vw, 1.5rem); line-height: 1.42; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; align-items: center; }
+.links a:not(.button) { padding: .6rem 0; }
+.button { display: inline-block; font: inherit; font-weight: 500; line-height: 1.25; padding: .95rem 1.6rem; border: 0; border-radius: 99rem; background: var(--ink); color: #fff; text-decoration: none; cursor: pointer; }
+.button.plain { background: #eceff3; color: var(--ink); }
+.button.plain[aria-pressed='true'] { background: var(--marker); }
+.button:hover { background: #2c3543; }
+.button.plain:hover { background: #dfe4eb; }
+.button.plain[aria-pressed='true']:hover { background: var(--marker); }
+.button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid #2f6fd6; outline-offset: 4px; }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 2; }
+.skip:focus { top: 1rem; }
+
+/* You */
+header { min-height: 100svh; padding: 1.5rem var(--side) clamp(2rem, 5vw, 4rem); display: grid; grid-template-rows: auto 1fr auto; }
+header nav { justify-content: flex-end; font-size: 1rem; }
+header nav a { text-decoration: none; }
+header nav a:hover { text-decoration: underline; }
+header h1 { align-self: center; padding: 2rem 0; }
+.intro { display: flex; flex-wrap: wrap; gap: 1.75rem 4rem; justify-content: space-between; align-items: end; }
+.intro .lede { max-width: 25em; color: var(--ink); }
+
+/* PII model */
+#demo { border-top: 1px solid var(--line); }
+.read { color: var(--ink); max-width: 23em; min-height: 5.6em; margin: clamp(2rem, 4vw, 3.5rem) 0 1.5rem; font-size: clamp(1.625rem, 3.7vw, 3.375rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.75; overflow-wrap: anywhere; }
+.read.long { font-size: clamp(1.25rem, 2vw, 1.75rem); letter-spacing: -.02em; max-width: 38em; }
+.found { display: inline-grid; justify-items: start; line-height: 1.2; }
+.found .word { background: var(--marker); border-radius: .12em; padding: .04em .14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background .25s, color .25s; }
+.found .kind { display: block; font-size: max(.8125rem, .27em); font-weight: 400; letter-spacing: 0; line-height: 1.3; color: var(--sub); padding: .35em .5em 0; }
+.redacted .word { background: var(--ink); color: var(--ink); user-select: none; }
+.choices { display: flex; flex-wrap: wrap; gap: .75rem; }
+.status { min-height: 1.5em; margin: 1rem 0 0; max-width: none; }
+.try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2.5rem, 7vw, 7rem); margin-top: clamp(3rem, 6vw, 5rem); align-items: start; }
+label { display: block; font-weight: 500; margin-bottom: .75rem; }
+textarea { display: block; width: 100%; min-height: 8rem; resize: vertical; font: inherit; color: var(--ink); padding: 1rem 1.125rem; border: 1px solid #8b95a5; border-radius: .875rem; background: #fff; margin-bottom: 1rem; }
+textarea::placeholder { color: #667080; }
+.about > * + * { margin-top: 1.1rem; }
+
+/* Hybete: the one black screen */
+#hybete { background: #000; color: #eef2f8; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; align-items: center; overflow: clip; }
+#hybete h2 { font-size: clamp(3.5rem, 9vw, 9.5rem); letter-spacing: -.06em; }
+#hybete p { color: #a3afc2; max-width: 27em; }
+#hybete .lede { color: #eef2f8; margin-top: 1.5rem; }
+#hybete p + p { margin-top: 1.1rem; }
+#hybete .button { background: #f2f4f7; color: #0b1220; margin-top: 2.25rem; }
+#hybete .button:hover { background: #fff; }
+#hybete :focus-visible, #hybete:focus-visible { outline-color: #7fb2f5; }
+.stage { position: relative; display: flex; justify-content: center; align-items: center; gap: clamp(.75rem, 1.6vw, 1.75rem); isolation: isolate; }
+.stage img { height: min(76svh, 46rem, 44vw); width: auto; display: block; }
+.stage img:first-of-type { translate: 0 -4%; } .stage img:last-of-type { translate: 0 4%; }
+.ring { --d: min(94svh, 58rem, 50vw); position: absolute; z-index: -1; width: var(--d); aspect-ratio: 1; border-radius: 50%; left: 50%; top: 50%; translate: -50% -50%;
+  background: conic-gradient(#4a78bd var(--turn), #18202e 0); mask: radial-gradient(closest-side, #0000 calc(91% - .5px), #000 calc(91% + .5px)); --turn: 250deg; transition: --turn 1.6s cubic-bezier(.2, .7, .1, 1); }
+.wait .ring { --turn: 0deg; }
+
+/* Lens: a negative plate, as astronomers print them, so the sky is white */
+#work { padding-bottom: 2rem; }
+.two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.75rem clamp(2.5rem, 7vw, 7rem); align-items: end; }
+.two p + p { margin-top: 1rem; }
+.sky { position: relative; height: min(78svh, 46rem); margin: 2rem calc(var(--side) * -1) 0; overflow: clip; }
+.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mass { position: absolute; left: 0; top: 0; width: 4.5rem; height: 4.5rem; margin: -2.25rem 0 0 -2.25rem; padding: 0; border: 0; border-radius: 50%; background: none; cursor: grab; touch-action: none; }
+.mass::before { content: ''; position: absolute; inset: .95rem; border-radius: 50%; background: var(--marker); border: 2px solid var(--ink); }
+.mass:active { cursor: grabbing; }
+.caption { color: var(--ink); margin-top: 1.5rem; max-width: none; }
+.caption small { font-size: .9375rem; color: var(--sub); }
+
+/* Flowers */
+.sets { margin: clamp(2.5rem, 5vw, 4rem) 0 2rem; display: grid; gap: 1.25rem; }
+.sets > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: center; gap: 1rem; }
+.sets h3 { font-size: 1.125rem; letter-spacing: -.01em; }
+.sets div div { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(.25rem, 1.2vw, 1.25rem); }
+.sets svg { width: 100%; max-height: 7.5rem; display: block; border-radius: .75rem; background: #f3f5f8; }
+.sets .same { background: var(--marker); }
+.score { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; }
+.score p { min-width: 15rem; }
+.score b { display: block; font-weight: 500; color: var(--ink); font-size: clamp(3rem, 8vw, 7rem); letter-spacing: -.06em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+#flowers .about { margin-top: 3rem; }
+
+/* Invoicer and Mise: the marker, full width */
+#apps { background: var(--marker); }
+#apps p { color: #3b3a22; }
+#apps .two { align-items: start; }
+#apps .two h2 { margin-bottom: 1.25rem; }
+#apps .two + p { margin-top: 3.5rem; }
+#apps .lede { color: var(--ink); margin-bottom: 1rem; }
+
+/* More work, contact */
+.rows { list-style: none; padding: 0; margin: 2.5rem 0 0; }
+.rows li { border-top: 1px solid var(--line); }
+.rows a, .rows div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: .35rem 2rem; padding: 1.35rem 0; text-decoration: none; align-items: baseline; }
+.rows h3 { font-size: clamp(1.25rem, 1.9vw, 1.625rem); letter-spacing: -.03em; line-height: 1.2; }
+.rows a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
+.tools { margin-top: clamp(4rem, 8vw, 7rem); }
+#contact { border-top: 1px solid var(--line); }
+#contact h2 { max-width: 13em; }
+#contact .links { margin-top: 2.5rem; }
+
+@media (max-width: 800px) {
+  .try, .two, #hybete { grid-template-columns: minmax(0, 1fr); }
+  .two { align-items: start; }
+  #apps .two { gap: 4rem; }
+  header nav.links { justify-content: space-between; gap: 0; font-size: .9375rem; }
+  .read { line-height: 1.9; }
+  .stage { margin-top: 1.5rem; }
+  .stage img { height: auto; width: 43%; }
+  .ring { --d: 104vw; }
+  .status { min-height: 4.5em; }
+  .sky { height: 66svh; }
+  .sets > div { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .rows a, .rows div { grid-template-columns: minmax(0, 1fr); }
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
-body{font-family:'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
-a{color:var(--fg);text-decoration:none}
-::selection{background:var(--accent);color:var(--bg)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-code{font-family:var(--mono);font-size:13.5px;color:rgba(236,234,229,.85)}
-
-@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-@keyframes down{0%{transform:translateY(0);opacity:.25}50%{transform:translateY(7px);opacity:1}100%{transform:translateY(0);opacity:.25}}
-
-/* ---- background layers ---- */
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(115% 85% at 50% 8%, rgba(10,10,11,0) 30%, rgba(10,10,11,.72) 72%, #0a0a0b 100%)}
-
-/* ---- chrome ---- */
-nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;
-  padding:22px var(--pad-r);font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
-  background:var(--bg);border-bottom:1px solid var(--line)}
-nav .brand{font-weight:500}
-.nav-links{display:flex;gap:26px}
-.nav-links a{color:rgba(236,234,229,.55);transition:color .2s ease}
-.nav-links a:hover{color:var(--fg)}
-
-.rail{position:fixed;left:0;top:0;bottom:0;width:56px;z-index:20;display:flex;flex-direction:column;
-  align-items:center;justify-content:flex-end;padding-bottom:34px;pointer-events:none}
-.rail span{font-family:var(--mono);font-size:10.5px;letter-spacing:.34em;color:rgba(236,234,229,.3);
-  writing-mode:vertical-rl;transform:rotate(180deg)}
-
-section,footer{position:relative;z-index:10;background:var(--bg)}
-.hero{background:none}
-section{padding:112px var(--pad-r) 112px var(--pad-l);border-top:1px solid var(--line)}
-.wrap{max-width:1180px}
-
-/* ---- reveal ---- */
-.rev{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-.rev.in{opacity:1;transform:none}
-
-/* ---- hero ---- */
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
-  padding-top:120px;padding-bottom:120px;max-width:1400px;border-top:0}
-.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:26px;font-family:var(--mono);
-  font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
-.dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex:0 0 auto}
-.dot.pulse{animation:blink 2.2s steps(1) infinite}
-.hero h1{margin:0;font-size:clamp(46px,8.4vw,132px);line-height:.92;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
-.lede{margin:32px 0 0;max-width:44ch;font-size:clamp(17px,1.5vw,21px);line-height:1.55;color:rgba(236,234,229,.68);text-wrap:pretty}
-
-.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:2px;font-family:var(--mono);
-  font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:500;border:1px solid transparent;cursor:pointer}
-.btn-solid{background:var(--fg);color:var(--bg);transition:transform .2s ease,background .2s ease}
-.btn-solid:hover{background:var(--accent);color:var(--bg);transform:translateY(-2px)}
-.btn-ghost{background:none;border-color:rgba(236,234,229,.22);color:var(--fg);transition:border-color .2s ease,transform .2s ease}
-.btn-ghost:hover{border-color:var(--fg);transform:translateY(-2px)}
-.btn:disabled{opacity:.5;cursor:progress;transform:none}
-
-.stats{display:flex;flex-wrap:wrap;gap:40px;margin-top:76px;padding-top:30px;
-  border-top:1px solid rgba(236,234,229,.11);max-width:820px}
-.stat-num{font-family:var(--mono);font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.02em;color:var(--accent)}
-.stat-label{margin-top:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:rgba(236,234,229,.6)}
-
-.scroll-cue{display:flex;align-items:center;gap:11px;margin-top:64px;font-family:var(--mono);
-  font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(236,234,229,.3)}
-.scroll-cue span:first-child{display:inline-block;animation:down 2s ease-in-out infinite}
-
-/* ---- section headings ---- */
-.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:52px;flex-wrap:wrap}
-.sec-head .num{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent)}
-.sec-head h2{margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:600;letter-spacing:-.025em}
-.sec-head .note{font-family:var(--mono);font-size:11.5px;color:rgba(236,234,229,.4)}
-.intro{margin:-28px 0 40px;max-width:64ch;font-size:16.5px;line-height:1.6;color:rgba(236,234,229,.6)}
-
-/* ---- NER widget ---- */
-.ner{padding:34px 40px;border:1px solid rgba(236,234,229,.1);border-radius:3px;
-  background:linear-gradient(180deg,rgba(236,234,229,.045),rgba(236,234,229,.02))}
-.ner-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
-.ner-head .kicker{margin:0}
-.seg{display:inline-flex;gap:4px;padding:4px;border:1px solid rgba(236,234,229,.13);border-radius:2px}
-.seg button{padding:7px 12px;border:0;border-radius:2px;cursor:pointer;font-family:var(--mono);font-size:10.5px;
-  letter-spacing:.09em;text-transform:uppercase;background:transparent;color:rgba(236,234,229,.5);transition:background .2s ease,color .2s ease}
-.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
-.ner-text{margin:28px 0 8px;font-size:clamp(19px,2.2vw,26px);line-height:1.5;color:rgba(236,234,229,.85);
-  overflow-wrap:anywhere;white-space:pre-wrap;min-height:2.6em}
-.tok{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin:0 1px 6px;white-space:normal}
-.tok .w{padding:0 7px;border-radius:2px;color:var(--fg);background:color-mix(in oklch,var(--tint) 26%,transparent);
-  box-shadow:inset 0 -2px 0 var(--tint);transition:background .25s ease}
-.tok .t{margin-top:5px;font:500 9.5px/1 var(--mono);letter-spacing:.06em;color:var(--tint)}
-.ner.redact .tok .w{font-family:var(--mono);font-size:.78em;padding:2px 7px;background:color-mix(in oklch,var(--tint) 40%,transparent)}
-.ner.redact .tok .t{visibility:hidden}
-.ner-form{display:flex;flex-direction:column;gap:14px;margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
-.ner-form label{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(236,234,229,.4)}
-.ner-form textarea{width:100%;min-height:96px;resize:vertical;padding:14px 16px;border:1px solid rgba(236,234,229,.16);border-radius:2px;
-  background:rgba(10,10,11,.6);color:var(--fg);font:15.5px/1.55 'Space Grotesk',system-ui,sans-serif}
-.ner-form textarea:focus{outline:none;border-color:var(--accent)}
-.ner-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
-.ner-status{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:rgba(236,234,229,.5)}
-.ner-status.err{color:oklch(0.78 0.13 40)}
-.ner-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 22px;margin-top:22px;
-  font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:rgba(236,234,229,.4)}
-.ner-foot a{color:rgba(236,234,229,.6);transition:color .2s ease}
-.ner-foot a:hover{color:var(--fg)}
-
-/* ---- work cards ---- */
-.cards{display:flex;flex-direction:column;gap:20px}
-.card{position:relative;padding:38px 40px;border:1px solid rgba(236,234,229,.1);border-radius:3px;
-  background:linear-gradient(180deg,rgba(236,234,229,.045),rgba(236,234,229,.02));
-  transition:opacity .7s ease,transform .7s ease,border-color .3s ease}
-.card:hover{border-color:rgba(236,234,229,.26)}
-.card-top{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start;justify-content:space-between}
-.card-body{flex:1 1 460px;min-width:0}
-.kicker{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
-  text-transform:uppercase;color:rgba(236,234,229,.45);margin-bottom:14px}
-.kicker.live{color:var(--accent)}
-.card h3{margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:600;letter-spacing:-.02em}
-.card p{margin:14px 0 0;max-width:62ch;font-size:16.5px;line-height:1.6;color:rgba(236,234,229,.66);text-wrap:pretty}
-.metric{flex:0 0 auto;text-align:right}
-.metric-num{font-family:var(--mono);font-size:clamp(30px,3.4vw,44px);font-weight:500;letter-spacing:-.03em;color:var(--fg)}
-.metric-label{margin-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:rgba(236,234,229,.4)}
-
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.tags span{padding:6px 11px;border:1px solid rgba(236,234,229,.14);border-radius:2px;
-  font-family:var(--mono);font-size:10.5px;color:rgba(236,234,229,.55)}
-
-.detail{margin:26px 0 0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:11px;list-style:none;max-width:78ch}
-.detail[hidden]{display:none}
-.detail li{position:relative;font-size:15.5px;line-height:1.6;color:rgba(236,234,229,.6)}
-.detail li::before{content:'·';position:absolute;left:-18px;color:var(--accent)}
-.detail strong{color:rgba(236,234,229,.85);font-weight:500}
-
-.card-links{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:28px;padding-top:22px;
-  border-top:1px solid var(--line);font-family:var(--mono);font-size:11.5px;letter-spacing:.05em}
-.card-links a{color:rgba(236,234,229,.6);transition:color .2s ease}
-.card-links a:hover{color:var(--fg)}
-.toggle{padding:0;border:0;background:none;cursor:pointer;color:var(--accent);
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.05em}
-
-/* ---- also built ---- */
-.also{margin-top:46px;padding-top:30px;border-top:1px solid var(--line)}
-.label{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(236,234,229,.4);margin-bottom:22px}
-.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.mini{display:block;padding:22px;border:1px solid rgba(236,234,229,.1);border-radius:3px;
-  transition:border-color .25s ease,transform .25s ease}
-a.mini:hover{border-color:rgba(236,234,229,.3);transform:translateY(-3px)}
-.mini h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em}
-.mini p{margin:9px 0 0;font-size:14.5px;line-height:1.55;color:rgba(236,234,229,.55)}
-.mini .meta{margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;color:rgba(236,234,229,.35)}
-.mini .meta b{font-weight:500;color:var(--accent)}
-
-/* ---- stack ---- */
-.stack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;
-  background:var(--line);border:1px solid var(--line)}
-.stack-cell{background:var(--bg);padding:28px 26px}
-.stack-cell .label{color:var(--accent);margin-bottom:14px}
-.stack-cell div:last-child{font-size:15.5px;line-height:1.85;color:rgba(236,234,229,.62)}
-
-/* ---- approach ---- */
-.approach{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px}
-.approach .rev:nth-child(2){transition-delay:.08s}
-.approach .rev:nth-child(3){transition-delay:.16s}
-.approach .rev:nth-child(4){transition-delay:.24s}
-.approach .step{font-family:var(--mono);font-size:11px;color:rgba(236,234,229,.45);margin-bottom:16px}
-.approach h3{margin:0;font-size:21px;font-weight:600;letter-spacing:-.015em}
-.approach p{margin:11px 0 0;font-size:15.5px;line-height:1.6;color:rgba(236,234,229,.58);text-wrap:pretty}
-
-.bio{margin-top:76px;padding-top:52px;border-top:1px solid var(--line);
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:52px}
-.entries{display:flex;flex-direction:column;gap:24px}
-.entry-title{font-size:17.5px;font-weight:600}
-.entry-org{margin-top:5px;font-size:14.5px;color:rgba(236,234,229,.5)}
-.entry-desc{margin-top:7px;font-size:14.5px;line-height:1.55;color:rgba(236,234,229,.6)}
-
-/* ---- off the clock ---- */
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
-.day{background:var(--bg);padding:20px 10px;display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center;color:var(--c)}
-.day.run{--c:var(--accent)} .day.lift{--c:var(--lift)} .day.rest{--c:rgba(236,234,229,.35)}
-.day svg{width:22px;height:22px}
-.day .d{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(236,234,229,.45)}
-.day .lb{font-size:14px;color:rgba(236,234,229,.75)}
-.wlegend{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;font-size:14px;color:rgba(236,234,229,.55)}
-.wlegend span{display:inline-flex;align-items:center;gap:9px}
-.wlegend i{width:9px;height:9px;border-radius:50%}
-.goals{display:flex;flex-wrap:wrap;gap:40px;margin-top:40px}
-.goals .stat-label{max-width:24ch;line-height:1.5}
-.hobbies{margin-top:52px}
-.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:rgba(236,234,229,.7)}
-.chain span{padding:5px 9px;border:1px solid rgba(236,234,229,.14);border-radius:2px}
-.chain svg{width:12px;height:12px;color:var(--accent)}
-
-/* ---- contact ---- */
-.contact{padding-top:120px;padding-bottom:64px}
-.contact h2{margin:0;font-size:clamp(34px,5.6vw,80px);line-height:1.02;font-weight:600;
-  letter-spacing:-.03em;max-width:22ch;text-wrap:balance}
-.contact .btn{padding:17px 30px;font-size:12.5px}
-.contact-meta{display:flex;flex-wrap:wrap;gap:44px;margin-top:72px;padding-top:30px;
-  border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;letter-spacing:.05em}
-.contact-meta a{color:rgba(236,234,229,.6);transition:color .2s ease}
-.contact-meta a:hover{color:var(--fg)}
-.contact-meta span{color:rgba(236,234,229,.35)}
-
-footer{padding:26px var(--pad-r) 26px var(--pad-l);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:rgba(236,234,229,.45)}
-
-/* ---- social dock ---- */
-.dock{position:fixed;right:26px;bottom:26px;z-index:30;display:flex;gap:6px;padding:6px;
-  background:rgba(14,14,16,.86);border:1px solid rgba(236,234,229,.13);border-radius:2px;backdrop-filter:blur(10px)}
-.dock a{padding:8px 12px;border-radius:2px;font-family:var(--mono);font-size:10px;
-  letter-spacing:.09em;text-transform:uppercase;color:rgba(236,234,229,.5);transition:background .2s ease,color .2s ease}
-.dock a:hover{background:var(--fg);color:var(--bg)}
-
-/* ---- responsive ---- */
-@media (max-width:860px){
-  :root{--pad-l:24px;--pad-r:24px}
-  .rail{display:none}
-  nav{padding:16px 24px}
-  .nav-links{gap:18px;font-size:10.5px}
-  .card,.ner{padding:28px 22px}
-  .metric{text-align:left}
-  .stats{gap:28px}
-  .bio{gap:40px}
-  .contact-meta{gap:24px}
-}
-@media (max-width:520px){
-  .nav-links{gap:13px}
-  nav{font-size:10px}
-  .dock{right:12px;bottom:12px}
-  .dock a{padding:8px 9px}
-  .week{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .day:last-child{grid-column:1/-1}
-}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-  .rev{opacity:1;transform:none}
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
-<noscript><style>.rev{opacity:1;transform:none}.ner-form,.seg{display:none}</style></noscript>
 </head>
 <body>
+<a class="button skip" href="#main">Skip to the work</a>
 
-<canvas id="bg" aria-hidden="true"></canvas>
-<div class="vignette" aria-hidden="true"></div>
-
-<nav>
-  <a href="#top" class="brand">bengid.dev</a>
-  <div class="nav-links">
-    <a href="#demo">Demo</a>
-    <a href="#work">Work</a>
-    <a href="#stack">Stack</a>
-    <a href="#resume">Contact</a>
-  </div>
-</nav>
-
-<div class="rail" aria-hidden="true"><span>LOS ANGELES · CA</span></div>
-
-<section id="top" class="hero">
-  <div class="eyebrow"><span class="dot pulse"></span><span>Available · Applied ML / AI Engineer</span></div>
-
-  <h1>Benyamin<br>Gidanian</h1>
-
-  <p class="lede">Applied ML/AI engineer in Los Angeles building end-to-end systems, from raw data to deployed, tested inference services. Since August 2026, building customer-facing apps with AI features and taking them through cloud deployment and app store releases.</p>
-
-  <div class="actions">
-    <a class="btn btn-solid" href="mailto:bgidanian@gmail.com">bgidanian@gmail.com</a>
-    <a class="btn btn-ghost" href="Resume.pdf" download="Benyamin_Gidanian_Resume.pdf">Resume ↓</a>
-  </div>
-
-  <div class="stats">
-    <div>
-      <div class="stat-num">0.9564</div>
-      <div class="stat-label">Micro F1 · 27 PII types</div>
-    </div>
-    <div>
-      <div class="stat-num">0.9887</div>
-      <div class="stat-label">AUROC · lens finding</div>
-    </div>
-    <div>
-      <div class="stat-num">522k</div>
-      <div class="stat-label">Recipes · hybrid search</div>
-    </div>
-    <div>
-      <div class="stat-num">71</div>
-      <div class="stat-label">Tracked runs · 11 backbones</div>
+<header>
+  <nav class="links" aria-label="Page">
+    <a href="#demo">PII model</a>
+    <a href="#hybete">Hybete</a>
+    <a href="#work">Research</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <h1>Benyamin <br>Gidanian</h1>
+  <div class="intro">
+    <p class="lede">Applied ML and AI engineer in Los Angeles. I train models, put them into production and build the apps around them.</p>
+    <div class="links">
+      <a class="button" href="mailto:bgidanian@gmail.com">Email me</a>
+      <a href="Resume.pdf">Resume (PDF)</a>
     </div>
   </div>
+</header>
 
-  <div class="scroll-cue"><span>↓</span><span>Scroll</span></div>
+<main id="main">
+<section id="demo">
+  <h2>This model finds personal details</h2>
+  <p class="read" id="read">She lives at 742 Evergreen Terrace, Springfield, IL 62704.</p>
+  <div class="choices">
+    <button class="button" type="button" id="redact">Redact it</button>
+    <button class="button plain" type="button" data-sample="0" aria-pressed="true">An address</button>
+    <button class="button plain" type="button" data-sample="1" aria-pressed="false">My introduction</button>
+  </div>
+  <p class="status" id="status" role="status">Saved output from the live model.</p>
+  <div class="try">
+    <form id="form">
+      <label for="text">Try your own text</label>
+      <textarea id="text" maxlength="2000" placeholder="Call Maria on 555-0142 before 9:30 AM."></textarea>
+      <button class="button plain" type="submit" id="run">Run the model</button>
+    </form>
+    <div class="about">
+      <p>I fine-tuned three DeBERTa-v3 models to label 27 kinds of personal detail. The largest scores 0.9564 micro F1 on held-out test data. The small one, at 0.9497, answers here from Google Cloud Run.</p>
+      <p>You get 10 runs a day, and the first can be slow while the server starts. Your text is sent to my API.</p>
+      <div class="links">
+        <a href="https://github.com/ben-gid/pii_redaction">Code</a>
+        <a href="https://huggingface.co/bengid">Models</a>
+        <a href="https://pii-redaction.bengid.dev/demo">Full demo</a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="demo">
-  <div class="wrap">
-    <div class="sec-head rev">
-      <span class="num">01</span>
-      <h2>Try the model</h2>
-      <span class="note">— the PII redaction API, live</span>
-    </div>
-
-    <div class="ner rev" id="ner">
-      <div class="ner-head">
-        <div class="kicker live"><span class="dot"></span><span>Token classification · DeBERTa-v3</span></div>
-        <div class="seg" role="group" aria-label="Output view">
-          <button type="button" data-view="tag" aria-pressed="true">Tag</button>
-          <button type="button" data-view="redact" aria-pressed="false">Redact</button>
-        </div>
-      </div>
-
-      <p class="ner-text" id="nerText" aria-live="polite">Hi, I’m Benyamin Gidanian. I fine-tune models in Los Angeles and ship them to production.</p>
-
-      <form class="ner-form" id="nerForm">
-        <label for="nerInput">Try your own text</label>
-        <textarea id="nerInput" maxlength="2000" placeholder="She lives at 742 Evergreen Terrace, Springfield, IL 62704."></textarea>
-        <div class="ner-row">
-          <button class="btn btn-solid" type="submit" id="nerBtn">Run the model</button>
-          <span class="ner-status" id="nerStatus" role="status">Sample sentence above. Your text goes to the live API.</span>
-        </div>
-      </form>
-
-      <div class="ner-foot">
-        <span>27 entity types · public demo is limited to 10 requests a day</span>
-        <a href="https://pii-redaction.bengid.dev/demo" target="_blank" rel="noopener">Full demo ↗</a>
-      </div>
-    </div>
+<section id="hybete">
+  <div>
+    <h2>Hybete</h2>
+    <p class="lede">One app for people who run and lift.</p>
+    <p>GPS runs, gym logging and training plans for iPhone and Android. Its AI coach suggests changes to your week, and nothing changes until you accept.</p>
+    <p>I set the specs, architecture and test requirements, and reviewed every change. Claude wrote the code. It has more than 550 tests and is in closed testing on Google Play.</p>
+    <p>I run three days a week and lift three.</p>
+    <a class="button" href="https://hybete.bengid.dev">See Hybete</a>
+  </div>
+  <div class="stage" id="stage">
+    <div class="ring"></div>
+    <img src="assets/app-run.webp" width="882" height="1828" loading="lazy" alt="Hybete during a guided run: the current pace in large type, the target range and the interval in progress.">
+    <img src="assets/app-spotter-night.webp" width="882" height="1828" loading="lazy" alt="Hybete’s AI coach suggesting a lighter week before a 10K race, with an Accept button.">
   </div>
 </section>
 
 <section id="work">
-  <div class="wrap">
-    <div class="sec-head rev">
-      <span class="num">02</span>
-      <h2>Selected work</h2>
-      <span class="note">— shipped, measured, tested</span>
+  <div class="two">
+    <h2>Gravity bends light into rings</h2>
+    <div>
+      <p>When one galaxy sits in front of another, its gravity warps the light behind it. I trained a ConvNeXt-Tiny model to find these lenses in telescope images, where there were 16.6 ordinary images for every lens.</p>
+      <p>It scored 0.9887 AUROC, within 0.006 of a network designed for the task. <a href="https://github.com/ben-gid/deeplense_tests">Code and results</a></p>
     </div>
+  </div>
+  <div class="sky" id="sky">
+    <canvas id="plate" role="img" aria-label="A simulated galaxy on a white sky, stretched into arcs by the gravity of a nearer galaxy."></canvas>
+    <button class="mass" type="button" id="mass" aria-label="Nearer galaxy. Move it with the arrow keys." aria-describedby="hint"></button>
+  </div>
+  <p class="caption"><span id="hint" aria-live="polite">Drag the yellow galaxy until the dark one becomes a ring.</span><br><small>A simulation of the physics, not the model’s output. The sky is inverted, as on an astronomer’s plate.</small></p>
+</section>
 
-    <div class="cards">
-
-      <article class="card rev">
-        <div class="card-top">
-          <div class="card-body">
-            <div class="kicker live"><span class="dot"></span><span>Live in production</span></div>
-            <h3>PII Redaction API</h3>
-            <p>Three DeBERTa-v3 models (base, small, xsmall) fine-tuned on 27 PII entity types. The small model (0.9497 test micro F1) is live as a FastAPI service on Google Cloud Run with a custom domain and GitHub Actions pipelines for linting, type checks, tests and deployment. It ran on AWS ECS Fargate for over five months, then moved to Cloud Run, which scales to zero, to cut idle hosting costs.</p>
-          </div>
-          <div class="metric">
-            <div class="metric-num">0.9564</div>
-            <div class="metric-label">Micro F1 · base</div>
-          </div>
-        </div>
-        <div class="tags">
-          <span>DeBERTa-v3</span><span>FastAPI</span><span>Docker</span><span>Cloud Run</span><span>ECS Fargate</span><span>GitHub Actions</span>
-        </div>
-        <ul class="detail" id="d0" hidden>
-          <li>Two-phase training (frozen backbone → full fine-tune) in bf16. Later found and fixed a silent bug in the training code that disabled class weighting.</li>
-          <li>Overlapping token chunking with sentence-aware boundary alignment and max-confidence overlap resolution, exposed through both a CLI and Pydantic-typed endpoints.</li>
-          <li>API-key-authenticated endpoint plus a rate-limited public demo, with the key in Google Secret Manager.</li>
-          <li>All three checkpoints published to the Hugging Face Hub with model cards covering per-entity F1, GPU latency and distribution-shift behavior.</li>
-        </ul>
-        <div class="card-links">
-          <button class="toggle" data-detail="d0" aria-expanded="false" aria-controls="d0">+ Full detail</button>
-          <a href="https://pii-redaction.bengid.dev/demo" target="_blank" rel="noopener">Live demo ↗</a>
-          <a href="https://github.com/ben-gid/pii_redaction" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://huggingface.co/bengid" target="_blank" rel="noopener">Models ↗</a>
-        </div>
-      </article>
-
-      <article class="card rev">
-        <div class="card-top">
-          <div class="card-body">
-            <div class="kicker">Hybrid search · 522k documents</div>
-            <h3>Recipe Genome</h3>
-            <p>Hybrid retrieval (BM25 + vector) over 522,517 recipes in Weaviate, embedded with BAAI/bge-small-en-v1.5 through a GPU-backed sidecar so index-time and query-time vectors come from the same model.</p>
-          </div>
-          <div class="metric">
-            <div class="metric-num">522,517</div>
-            <div class="metric-label">Recipes indexed</div>
-          </div>
-        </div>
-        <div class="tags">
-          <span>Weaviate</span><span>BM25</span><span>bge-small-en-v1.5</span><span>Docker</span>
-        </div>
-        <ul class="detail" id="d3" hidden>
-          <li>Audited the dataset and blanked ~196k copies of one boilerplate description so template text can’t pull unrelated recipes together in embedding space.</li>
-          <li>Caught a silent failure where a capitalization mismatch left all 522k objects stored with no vectors.</li>
-          <li>The indexing pipeline is built and tested; the FastAPI search endpoint is a prototype.</li>
-        </ul>
-        <div class="card-links">
-          <button class="toggle" data-detail="d3" aria-expanded="false" aria-controls="d3">+ Full detail</button>
-          <a href="https://github.com/ben-gid/recipe-genome" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </article>
-
-      <article class="card rev">
-        <div class="card-top">
-          <div class="card-body">
-            <div class="kicker">ML4SCI DeepLense · GSoC 2026 evaluation</div>
-            <h3>Gravitational Lens Finding</h3>
-            <p>Binary lens detection under 16.6:1 class imbalance with ConvNeXt-Tiny, within 0.006 AUROC of a purpose-built equivariant network (Parul et al., NeurIPS ML4PS 2024), using a general backbone and careful imbalance handling instead.</p>
-          </div>
-          <div class="metric">
-            <div class="metric-num">0.9887</div>
-            <div class="metric-label">AUROC · binary</div>
-          </div>
-        </div>
-        <div class="tags">
-          <span>ConvNeXt-Tiny</span><span>EfficientNet-B0</span><span>timm</span><span>PyTorch</span>
-        </div>
-        <ul class="detail" id="d1" hidden>
-          <li>0.98 macro AUROC on 3-class lensing substructure classification via two-phase EfficientNet-B0 fine-tuning with discriminative learning rates.</li>
-          <li>Imbalance handled with <code>WeightedRandomSampler</code> and calibrated <code>BCEWithLogitsLoss</code> pos-weighting.</li>
-        </ul>
-        <div class="card-links">
-          <button class="toggle" data-detail="d1" aria-expanded="false" aria-controls="d1">+ Full detail</button>
-          <a href="https://github.com/ben-gid/deeplense_tests" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </article>
-
-      <article class="card rev">
-        <div class="card-top">
-          <div class="card-body">
-            <div class="kicker">Inference service · 102 classes</div>
-            <h3>Flower Classification API</h3>
-            <p>A PyTorch Lightning pipeline across 11 backbones, 71 runs tracked in MLflow, and the project where I found a data-leakage bug that had silently inflated every run’s validation and test accuracy to ~1.0.</p>
-          </div>
-          <div class="metric">
-            <div class="metric-num">0.9837</div>
-            <div class="metric-label">Accuracy · ViT-B/16</div>
-          </div>
-        </div>
-        <div class="tags">
-          <span>Lightning</span><span>MLflow</span><span>FastAPI</span><span>HF Hub</span><span>Pyright</span>
-        </div>
-        <ul class="detail" id="d2" hidden>
-          <li>Fixed the leak, re-evaluated both published models on genuinely held-out data, and added a regression test so it can’t come back.</li>
-          <li><strong>ViT-B/16</strong> reached 0.9837 accuracy / 0.9722 macro-F1; <strong>ConvNeXt-Tiny</strong> (0.9821 / 0.9694, a third of the weights) is the serving default.</li>
-          <li>Restructured into a v2 FastAPI service (<code>core</code>/<code>routers</code>/<code>utils</code>, <code>AppState</code> singleton, Hub weight loading) with CI: Ruff → Pyright → Pytest → Docker build.</li>
-        </ul>
-        <div class="card-links">
-          <button class="toggle" data-detail="d2" aria-expanded="false" aria-controls="d2">+ Full detail</button>
-          <a href="https://github.com/ben-gid/flowers" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://huggingface.co/bengid" target="_blank" rel="noopener">Models ↗</a>
-        </div>
-      </article>
-    </div>
-
-    <div class="also rev">
-      <div class="label">Also built</div>
-      <div class="mini-grid">
-        <a class="mini" href="https://github.com/ben-gid/ml_fundamentals" target="_blank" rel="noopener">
-          <h3>ML Fundamentals Library</h3>
-          <p>NumPy-only ML library with manual backprop: linear/logistic regression, K-Means, decision trees, multi-layer NN. 100% Pytest coverage, AST-based doc generator.</p>
-          <div class="meta">NUMPY · PYTEST ↗</div>
-        </a>
-        <a class="mini" href="https://github.com/ben-gid/LunarLander" target="_blank" rel="noopener">
-          <h3>DQN Lunar Lander</h3>
-          <p>Deep Q-Network solving LunarLander-v3 above a 200 rolling average, with experience replay, soft-update target networks (τ=0.001) and <code>tf.function</code> graph mode.</p>
-          <div class="meta">TENSORFLOW · KERAS ↗</div>
-        </a>
-        <a class="mini" href="https://github.com/ben-gid/Crossword" target="_blank" rel="noopener">
-          <h3>AI Crossword Generator</h3>
-          <p>CSP solver building dense grids with backtracking, AC-3 arc consistency (80%+ search-space reduction), and MRV/LCV heuristics.</p>
-          <div class="meta">PYTHON · CSP ↗</div>
-        </a>
-      </div>
-    </div>
+<section id="flowers">
+  <h2>This score was too good</h2>
+  <div class="sets" id="sets">
+    <div><h3>Training photos</h3><div></div></div>
+    <div><h3>Validation photos</h3><div></div></div>
+    <div><h3>Test photos</h3><div></div></div>
+  </div>
+  <div class="score">
+    <p aria-live="polite"><b id="score">~1.0</b><span id="why">Every set held the same photos, so the model was graded on what it had memorized.</span></p>
+    <button class="button" type="button" id="fix">Separate the photos</button>
+  </div>
+  <div class="about">
+    <p>My flower classifiers, which tell 102 kinds apart, all reported nearly perfect accuracy. I didn’t believe it, and found a bug in how the photos were split. I fixed it, retrained, and added a test so it can’t come back.</p>
+    <div class="links"><a href="https://github.com/ben-gid/flowers#the-data-leak">How the leak happened</a></div>
   </div>
 </section>
 
-<section id="agents">
-  <div class="wrap">
-    <div class="sec-head rev">
-      <span class="num">03</span>
-      <h2>Agent-built apps</h2>
-      <span class="note">— directed with Claude Code</span>
+<section id="apps">
+  <div class="two">
+    <div>
+      <h2>Invoicer</h2>
+      <p class="lede">Runs invoicing and stock for a family wholesale business.</p>
+      <p>It covers buying, selling and what each item cost. An AI assistant can draft orders and stock counts, and a person approves them. More than 850 tests.</p>
     </div>
-    <p class="intro rev">I set the specs, architecture, invariants and test requirements, and I reviewed and verified each change. Claude wrote the code.</p>
-    <div class="mini-grid rev">
-      <a class="mini" href="https://hybete.bengid.dev" target="_blank" rel="noopener">
-        <h3>Hybete</h3>
-        <p>Hybrid running and lifting app for iOS and Android: GPS runs, gym logging and multi-week plans, local-first with per-user Supabase sync under row-level security. An AI coach proposes changes into an inbox the user accepts or dismisses; an OAuth 2.1 MCP server lets users connect their own assistant. In closed testing on Google Play.</p>
-        <div class="meta">FLUTTER · FASTAPI · SUPABASE · MCP · <b>550+ TESTS</b> · WEBSITE ↗</div>
-      </a>
-      <div class="mini">
-        <h3>Invoicer</h3>
-        <p>Multi-tenant B2B invoicing and inventory SaaS for small wholesalers, covering the full buy-and-sell loop. FIFO costing on an append-only stock ledger with row locking; an MCP server lets an AI assistant draft orders and stock counts for a person to review. Live and in use at a family wholesale business.</p>
-        <div class="meta">DJANGO · POSTGRESQL · HTMX · MCP · <b>850+ TESTS</b> · PRIVATE</div>
-      </div>
-      <div class="mini">
-        <h3>Mise</h3>
-        <p>AI recipe manager for iOS and Android that writes, adapts and imports recipes from a sentence, a link or a cookbook photo, checking each one against a JSON Schema before saving it. In closed testing on Google Play and submitted to the App Store in December 2026.</p>
-        <div class="meta">FLUTTER · FASTAPI · CLAUDE API · SUPABASE · <b>450+ TESTS</b> · PRIVATE</div>
-      </div>
-      <a class="mini" href="https://github.com/ben-gid/Baker-s-Calculator" target="_blank" rel="noopener">
-        <h3>Baker’s Calculator</h3>
-        <p>Bread calculator rewritten around a pure-Dart domain layer: baker’s percentages, inverse flour solving for sourdough, scaling and backward-scheduled bake timelines. Every output of the original version is a golden test.</p>
-        <div class="meta">FLUTTER · DART · RIVERPOD ↗</div>
-      </a>
+    <div>
+      <h2>Mise</h2>
+      <p class="lede">Turns a sentence, a link or a cookbook photo into a recipe.</p>
+      <p>For iPhone and Android, in closed testing on Google Play and submitted to the App Store in December 2026. More than 450 tests.</p>
     </div>
   </div>
+  <p>I built both the way I built Hybete: my specs and review, Claude’s code. Their code is private.</p>
 </section>
 
-<section id="stack">
-  <div class="wrap">
-    <div class="sec-head rev">
-      <span class="num">04</span>
-      <h2>Stack</h2>
-    </div>
-    <div class="stack-grid rev">
-      <div class="stack-cell">
-        <div class="label">ML / AI</div>
-        <div>PyTorch · PyTorch Lightning · TensorFlow · Keras · CUDA · Hugging Face Transformers &amp; Hub · Torchvision · timm · ConvNeXt · BERT · Sentence Transformers · Scikit-learn · Reinforcement Learning</div>
-      </div>
-      <div class="stack-cell">
-        <div class="label">NLP / LLM</div>
-        <div>LangChain · RAG pipelines · Vector databases (ChromaDB / Pinecone) · RAGAS evaluation · Prompt engineering</div>
-      </div>
-      <div class="stack-cell">
-        <div class="label">MLOps</div>
-        <div>W&amp;B / MLflow · Evidently AI · Model registry · Experiment tracking · FastAPI · Docker · Google Cloud (Cloud Run · Artifact Registry · Secret Manager) · AWS (ECR · ECS Fargate · SSM) · Cloudflare · GitHub Actions · Pytest · Ruff · Pyright · uv</div>
-      </div>
-      <div class="stack-cell">
-        <div class="label">Data</div>
-        <div>NumPy · Pandas · Feature engineering · Data preprocessing</div>
-      </div>
-      <div class="stack-cell">
-        <div class="label">Web &amp; mobile</div>
-        <div>Django · Flask · React · htmx · Alpine.js · REST APIs · PostgreSQL / SQLite · Flutter / Dart · Riverpod · Supabase</div>
-      </div>
-      <div class="stack-cell">
-        <div class="label">Agentic development</div>
-        <div>Claude Code · Claude API · MCP</div>
-      </div>
-      <div class="stack-cell">
-        <div class="label">Languages &amp; tools</div>
-        <div>Python · SQL · JavaScript · C · Git · Linux / Bash · Jupyter</div>
-      </div>
-    </div>
+<section id="more">
+  <h2>More work</h2>
+  <ul class="rows">
+    <li><a href="https://github.com/ben-gid/recipe-genome"><h3>Recipe Genome</h3><p>Keyword and vector search over 522,517 recipes. The index is built; the search endpoint is a prototype.</p></a></li>
+    <li><a href="https://github.com/ben-gid/ml_fundamentals"><h3>ML Fundamentals</h3><p>Regression, trees, clustering and neural networks written from scratch in NumPy.</p></a></li>
+    <li><a href="https://github.com/ben-gid/LunarLander"><h3>Lunar Lander</h3><p>A Deep Q-Network that learned to land, averaging above 200 points.</p></a></li>
+    <li><a href="https://github.com/ben-gid/Crossword"><h3>Crossword Generator</h3><p>Fills dense crossword grids with constraint solving.</p></a></li>
+    <li><a href="https://github.com/ben-gid/Baker-s-Calculator"><h3>Baker’s Calculator</h3><p>Works out dough and bake times for bread, including sourdough.</p></a></li>
+  </ul>
+  <h2 class="tools" id="stack">What I work with</h2>
+  <ul class="rows">
+    <li><div><h3>Machine learning</h3><p>PyTorch, Lightning, Hugging Face Transformers, scikit-learn, MLflow, Weights &amp; Biases</p></div></li>
+    <li><div><h3>LLMs and search</h3><p>Claude API, MCP, LangChain, retrieval, Weaviate, ChromaDB, Pinecone</p></div></li>
+    <li><div><h3>Services and apps</h3><p>Python, FastAPI, Django, PostgreSQL, Supabase, Flutter, Docker, Google Cloud, AWS, GitHub Actions</p></div></li>
+    <li><div><h3>Courses</h3><p>Machine Learning Specialization, Stanford and DeepLearning.AI. CS50, Harvard.</p></div></li>
+  </ul>
+</section>
+
+<section id="contact">
+  <h2>I’m looking for applied AI, ML and backend roles</h2>
+  <div class="links">
+    <a class="button" href="mailto:bgidanian@gmail.com">bgidanian@gmail.com</a>
+    <a href="Resume.pdf">Resume (PDF)</a>
+    <a href="https://github.com/ben-gid">GitHub</a>
+    <a href="https://www.linkedin.com/in/benyamin-gidanian-46305a364/">LinkedIn</a>
+    <a href="https://huggingface.co/bengid">Hugging Face</a>
   </div>
 </section>
-
-<section id="about">
-  <div class="wrap">
-    <div class="sec-head rev">
-      <span class="num">05</span>
-      <h2>How I work</h2>
-    </div>
-    <div class="approach">
-      <div class="rev">
-        <div class="step">01</div>
-        <h3>Understand first</h3>
-        <p>I break systems apart mentally before touching code. Knowing <em>why</em> something works matters as much as <em>that</em> it works.</p>
-      </div>
-      <div class="rev">
-        <div class="step">02</div>
-        <h3>Build to learn</h3>
-        <p>Small, practical experiments teach me more than tutorials.</p>
-      </div>
-      <div class="rev">
-        <div class="step">03</div>
-        <h3>Ship it tested</h3>
-        <p>CI pipelines, typed code and reproducible setups are part of the work, not afterthoughts.</p>
-      </div>
-      <div class="rev">
-        <div class="step">04</div>
-        <h3>Iterate on results</h3>
-        <p>I benchmark, measure, and go again. 63% → 93% doesn’t happen in one shot.</p>
-      </div>
-    </div>
-
-    <div class="bio rev">
-      <div>
-        <div class="label">Foundation</div>
-        <div class="entries">
-          <div>
-            <div class="entry-title">Machine Learning Specialization</div>
-            <div class="entry-org">Stanford University &amp; DeepLearning.AI</div>
-            <div class="entry-desc">Supervised &amp; unsupervised learning, neural networks, decision trees, recommender systems</div>
-          </div>
-          <div>
-            <div class="entry-title">Harvard CS50</div>
-            <div class="entry-org">Harvard University</div>
-            <div class="entry-desc">C, Python, SQL, algorithms, AI search &amp; logic, web with Django/React</div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <div class="label">Now</div>
-        <div style="font-size:15.5px;line-height:1.6;color:rgba(236,234,229,.58);max-width:44ch">Taking Hybete and Mise through app store release, and looking for applied AI, ML engineering and backend roles.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="off">
-  <div class="wrap">
-    <div class="sec-head rev">
-      <span class="num">06</span>
-      <h2>Off the clock</h2>
-      <span class="note">— hybrid training, bread, guitar and big questions</span>
-    </div>
-
-    <div class="label rev">Training week</div>
-    <div class="week rev" role="list" aria-label="Weekly training split">
-      <div class="day lift" role="listitem"><span class="d">Sun</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span class="lb">Full body</span></div>
-      <div class="day run" role="listitem"><span class="d">Mon</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="lb">Hard run</span></div>
-      <div class="day lift" role="listitem"><span class="d">Tue</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span class="lb">Upper body</span></div>
-      <div class="day run" role="listitem"><span class="d">Wed</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="lb">Hard run</span></div>
-      <div class="day lift" role="listitem"><span class="d">Thu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span class="lb">Legs</span></div>
-      <div class="day run" role="listitem"><span class="d">Fri</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="lb">Easy run</span></div>
-      <div class="day rest" role="listitem"><span class="d">Sat</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 12h6"/></svg><span class="lb">Rest</span></div>
-    </div>
-    <div class="wlegend rev">
-      <span><i style="background:var(--accent)"></i>Runs: intervals, long runs, easy</span>
-      <span><i style="background:var(--lift)"></i>Lifting: a Liftosaur program, usually 2 sets per exercise</span>
-    </div>
-    <div class="goals rev">
-      <div><div class="stat-num">59:59</div><div class="stat-label">10K target · anything under an hour</div></div>
-      <div><div class="stat-num">1</div><div class="stat-label">First pull-up</div></div>
-    </div>
-
-    <div class="hobbies mini-grid rev">
-      <div class="mini"><h3>Baking</h3><p>Sourdough, challah, croissants, focaccia and gelato.</p></div>
-      <div class="mini"><h3>Guitar</h3><p>Beginner, playing in the Carlebach style.</p></div>
-      <div class="mini"><h3>Big questions</h3><p>Philosophy (P vs NP, AGI, the problem of evil), neuroscience and self-development.</p></div>
-      <div class="mini"><h3>Markets</h3><p>I follow AI infrastructure. My working thesis is a sector rotation:</p>
-        <div class="chain" aria-label="GPUs, then memory, then inference chips, then photonics and power">
-          <span>GPUs</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Memory</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Inference chips</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Photonics &amp; power</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="resume" class="contact">
-  <div class="wrap rev">
-    <div class="label" style="color:var(--accent);letter-spacing:.14em;font-size:11px;margin-bottom:22px">07 — CONTACT</div>
-    <h2>Let's build something that ships.</h2>
-    <div class="actions">
-      <a class="btn btn-solid" href="mailto:bgidanian@gmail.com">Email me</a>
-      <a class="btn btn-ghost" href="Resume.pdf" download="Benyamin_Gidanian_Resume.pdf">Download resume ↓</a>
-    </div>
-    <div class="contact-meta">
-      <a href="https://github.com/ben-gid" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/benyamin-gidanian-46305a364/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="https://huggingface.co/bengid" target="_blank" rel="noopener">HuggingFace ↗</a>
-      <span>Los Angeles, CA</span>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <span>bengid.dev</span>
-  <span>Updated December 2026</span>
-</footer>
-
-<div class="dock" role="navigation" aria-label="Profiles">
-  <a href="https://github.com/ben-gid" target="_blank" rel="noopener">GitHub</a>
-  <a href="https://www.linkedin.com/in/benyamin-gidanian-46305a364/" target="_blank" rel="noopener">LinkedIn</a>
-  <a href="https://huggingface.co/bengid" target="_blank" rel="noopener">HuggingFace</a>
-</div>
+</main>
 
 <script>
-(() => {
-'use strict';
+const $ = id => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- detail toggles ---------- */
-document.querySelectorAll('.toggle').forEach(btn => {
-  const ul = document.getElementById(btn.dataset.detail);
-  btn.addEventListener('click', () => {
-    ul.hidden = !ul.hidden;
-    btn.textContent = ul.hidden ? '+ Full detail' : '– Less detail';
-    btn.setAttribute('aria-expanded', String(!ul.hidden));
-  });
-});
+/* --- PII model ------------------------------------------------------------------------------------------------------ */
+{
+  // Real output of bengid/pii-redaction-deberta-small at the API's default threshold, December 2026. Re-run it if the text changes.
+  const SAMPLES = [
+    { text: 'She lives at 742 Evergreen Terrace, Springfield, IL 62704.', note: 'Saved output from the live model.',
+      entities: [[12, 16, 'BUILDING'], [16, 35, 'STREET'], [35, 48, 'CITY'], [48, 51, 'STATE'], [51, 58, 'POSTCODE']] },
+    { text: 'My name is Benyamin Gidanian and I live in Los Angeles.', note: 'It found my name and missed my city. Names and places in casual text are its weak spot.',
+      entities: [[10, 19, 'GIVENNAME1'], [19, 28, 'LASTNAME1']] },
+  ];
+  const KINDS = { BOD: 'birth date', BUILDING: 'building', CITY: 'city', COUNTRY: 'country', DATE: 'date', DRIVERLICENSE: 'driver’s license', EMAIL: 'email', GEOCOORD: 'coordinates',
+    GIVENNAME: 'first name', IDCARD: 'ID card', IP: 'IP address', LASTNAME: 'last name', PASS: 'password', PASSPORT: 'passport', POSTCODE: 'zip code', SECADDRESS: 'address line 2', SEX: 'sex',
+    SOCIALNUMBER: 'social security', STATE: 'state', STREET: 'street', TEL: 'phone', TIME: 'time', TITLE: 'title', USERNAME: 'username' };
+  const read = $('read'), redact = $('redact'), status = $('status'), run = $('run'), picks = document.querySelectorAll('[data-sample]');
+  const span = (cls, text) => { const s = document.createElement('span'); s.className = cls; s.textContent = text; return s; };
 
-/* ---------- scroll reveal ---------- */
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add('in');
-    io.unobserve(e.target);
-  });
-}, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.rev').forEach(el => io.observe(el));
+  const show = (text, entities) => {
+    read.replaceChildren();
+    read.classList.toggle('long', text.length > 140);
+    let at = 0;
+    for (let [start, end, label] of entities.toSorted((a, b) => a[0] - b[0])) {
+      // the API's offsets take in the space before a word and the full stop after it
+      while (start < end && /\s/.test(text[start])) start++;
+      while (end > start && /[\s.,;:!?]/.test(text[end - 1])) end--;
+      if (start < at || start === end) continue;
+      const found = span('found', '');
+      found.append(span('word', text.slice(start, end)), ' ', span('kind', KINDS[label.replace(/\d+$/, '')] ?? label.toLowerCase()));
+      read.append(text.slice(at, start), found);
+      at = end;
+    }
+    read.append(text.slice(at));
+    cover(false);
+  };
+  const cover = on => {
+    read.classList.toggle('redacted', on);
+    read.querySelectorAll('.word').forEach(w => w.ariaHidden = on ? 'true' : null);
+    redact.textContent = on ? 'Show it again' : 'Redact it';
+  };
+  const pick = n => { show(SAMPLES[n].text, SAMPLES[n].entities); status.textContent = SAMPLES[n].note; mark(n); };
+  const mark = n => picks.forEach(b => b.ariaPressed = String(+b.dataset.sample === n));
 
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- NER widget: sample sentence + live /demo/redact ---------- */
-const API = 'https://pii-redaction.bengid.dev/demo/redact';
-const TINTS = ['oklch(0.82 0.12 195)', 'oklch(0.83 0.13 80)', 'oklch(0.76 0.14 10)', 'oklch(0.76 0.13 300)', 'oklch(0.8 0.14 150)'];
-const ner = document.getElementById('ner');
-const out = document.getElementById('nerText');
-const viewBtns = ner.querySelectorAll('.seg button');
-const form = document.getElementById('nerForm');
-const input = document.getElementById('nerInput');
-const runBtn = document.getElementById('nerBtn');
-const statusEl = document.getElementById('nerStatus');
-
-function tint(label) {
-  let h = 0;
-  for (const c of label) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return TINTS[h % TINTS.length];
+  redact.onclick = () => cover(!read.classList.contains('redacted'));
+  picks.forEach(b => b.onclick = () => pick(+b.dataset.sample));
+  $('form').onsubmit = async ev => {
+    ev.preventDefault();
+    const text = $('text').value.trim();
+    if (!text) { status.textContent = 'Type some text first.'; $('text').focus(); return; }
+    run.disabled = true;
+    run.textContent = 'Running…';
+    status.textContent = 'Running the model. The first run can take half a minute.';
+    try {
+      const r = await fetch('https://pii-redaction.bengid.dev/demo/redact', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ text }), signal: AbortSignal.timeout(60000) });
+      if (r.ok) {
+        const { original, entities } = await r.json();
+        show(original, entities.map(e => [e.start, e.end, e.label]));
+        mark(-1);
+        status.textContent = entities.length ? `Found ${entities.length} personal detail${entities.length > 1 ? 's' : ''}.` : 'It found no personal details.';
+        read.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+      } else status.textContent = r.status === 429 ? 'You’ve used today’s 10 runs. Try again tomorrow.' : `The model returned an error (${r.status}). Try again in a minute.`;
+    } catch { status.textContent = 'The model didn’t answer. Try again, or open the full demo.'; }
+    run.disabled = false;
+    run.textContent = 'Run the model';
+  };
+  pick(0);
 }
 
-// entities: [{start, end, label}] with offsets into text, as the API returns them
-function render(text, entities) {
-  out.replaceChildren();
-  let i = 0;
-  entities.slice().sort((a, b) => a.start - b.start).forEach(e => {
-    if (e.start < i) return;
-    out.append(text.slice(i, e.start));
-    const tok = document.createElement('span');
-    tok.className = 'tok';
-    tok.style.setProperty('--tint', tint(e.label));
-    const w = document.createElement('span');
-    w.className = 'w';
-    w.dataset.word = text.slice(e.start, e.end);
-    w.dataset.mask = '[' + e.label + ']';
-    const t = document.createElement('span');
-    t.className = 't';
-    t.textContent = e.label;
-    tok.append(w, t);
-    out.append(tok);
-    i = e.end;
-  });
-  out.append(text.slice(i));
-  setView(view);
+/* --- Hybete's load ring fills once, when it comes into view --------------------------------------------------------- */
+if (!still) {
+  const stage = $('stage');
+  stage.classList.add('wait');
+  const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { stage.classList.remove('wait'); seen.disconnect(); } }, { threshold: .35 });
+  seen.observe(stage);
 }
 
-let view = 'tag';
-function setView(v) {
-  view = v;
-  ner.classList.toggle('redact', v === 'redact');
-  out.querySelectorAll('.w').forEach(w => { w.textContent = v === 'redact' ? w.dataset.mask : w.dataset.word; });
-  viewBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+/* --- Gravitational lens: each pixel looks up the sky at the point its light left (a softened isothermal lens) --------- */
+{
+  const sky = $('sky'), plate = $('plate'), mass = $('mass'), hint = $('hint'), pen = plate.getContext('2d');
+  let w, h, k, light, image, einstein, target, queued, ringed;
+  const at = { x: 0, y: 0 };
+
+  const draw = () => {
+    queued = false;
+    const mx = at.x * w, my = at.y * h, out = new Uint32Array(image.data.buffer), soft = (einstein * .06) ** 2;
+    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
+      const dx = x - mx, dy = y - my, pull = einstein / Math.sqrt(dx * dx + dy * dy + soft);
+      const sx = x - dx * pull, sy = y - dy * pull, x0 = Math.floor(sx), y0 = Math.floor(sy);
+      let v = 0;
+      if (x0 >= 0 && y0 >= 0 && x0 < w - 1 && y0 < h - 1) {
+        const fx = sx - x0, fy = sy - y0, j = y0 * w + x0;
+        v = (light[j] * (1 - fx) + light[j + 1] * fx) * (1 - fy) + (light[j + w] * (1 - fx) + light[j + w + 1] * fx) * fy;
+      }
+      // white paper to ink #11151c
+      out[i] = 0xff000000 | (255 - 227 * v) << 16 | (255 - 234 * v) << 8 | (255 - 238 * v);
+    }
+    pen.putImageData(image, 0, 0);
+    mass.style.transform = `translate(${mx / k}px, ${my / k}px)`;
+    const near = Math.hypot(mx - target.x, my - target.y) < einstein * .16;
+    if (near !== ringed) { ringed = near; hint.textContent = near ? 'That’s an Einstein ring.' : 'Drag the yellow galaxy until the dark one becomes a ring.'; }
+  };
+  const move = (x, y) => { at.x = Math.min(.96, Math.max(.04, x)); at.y = Math.min(.94, Math.max(.06, y)); if (!queued) { queued = true; requestAnimationFrame(draw); } };
+
+  const size = () => {
+    const box = sky.getBoundingClientRect();
+    k = Math.min(devicePixelRatio || 1, 2, Math.sqrt(9e5 / (box.width * box.height)));   // at most 0.9 megapixels, so a drag stays smooth
+    w = plate.width = Math.round(box.width * k);
+    h = plate.height = Math.round(box.height * k);
+    image = pen.createImageData(w, h);
+    light = new Float32Array(w * h);
+    einstein = Math.min(w, h) * .27;
+    target = { x: w * (box.width > 800 ? .56 : .54), y: h * .44 };
+    // starts close enough that the dark galaxy is already stretched
+    at.x = (target.x - einstein * .5) / w;
+    at.y = (target.y - einstein * .34) / h;
+    const galaxy = (cx, cy, r, squash, turn, bright, arms) => {
+      const c = Math.cos(turn), s = Math.sin(turn), reach = r * 4;
+      for (let y = Math.max(0, cy - reach | 0); y < Math.min(h, cy + reach); y++) for (let x = Math.max(0, cx - reach | 0); x < Math.min(w, cx + reach); x++) {
+        const u = (x - cx) * c + (y - cy) * s, v = ((y - cy) * c - (x - cx) * s) / squash, d = Math.hypot(u, v) / r;
+        const swirl = arms ? .62 + .38 * Math.cos(2 * Math.atan2(v, u) - 5 * Math.log(d + .25)) : 1;
+        light[y * w + x] += bright * Math.exp(-1.25 * d) * (1 + (swirl - 1) * Math.min(1, d)) * Math.max(0, 1 - d / 4);
+      }
+    };
+    let seed = 7;
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (let n = 0; n < 80; n++) galaxy(rnd() * w, rnd() * h, (1.4 + rnd() ** 3 * 6) * k, .35 + rnd() * .65, rnd() * 3.1, .5 + rnd() * .7);
+    galaxy(target.x, target.y, einstein * .27, .62, .5, 2.2, true);
+    for (let i = 0; i < light.length; i++) light[i] = 1 - Math.exp(-light[i]);   // like film, so bright cores keep their shape
+    draw();
+  };
+
+  let grab;
+  mass.onpointerdown = e => { mass.setPointerCapture(e.pointerId); grab = { x: e.clientX, y: e.clientY, ax: at.x, ay: at.y }; };
+  mass.onpointermove = e => { if (grab) move(grab.ax + (e.clientX - grab.x) * k / w, grab.ay + (e.clientY - grab.y) * k / h); };
+  mass.onpointerup = mass.onpointercancel = () => grab = null;
+  mass.onkeydown = e => {
+    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (step) { e.preventDefault(); move(at.x + step[0] * 14 * k / w, at.y + step[1] * 14 * k / h); }
+  };
+  let width;
+  // a phone's address bar changes the height as you scroll, so only a new width redraws the sky
+  new ResizeObserver(([e]) => { if (e.contentRect.width !== width) { width = e.contentRect.width; size(); } }).observe(sky);
 }
 
-let auto = 0;
-function stopAuto() { clearInterval(auto); auto = 0; }
-viewBtns.forEach(b => b.addEventListener('click', () => { stopAuto(); setView(b.dataset.view); }));
-
-const sample = out.textContent;
-render(sample, [['Benyamin', 'FIRSTNAME'], ['Gidanian', 'LASTNAME'], ['Los Angeles', 'CITY']].map(([s, label]) => {
-  const start = sample.indexOf(s);
-  return { start, end: start + s.length, label };
-}));
-if (!reduced) auto = setInterval(() => setView(view === 'tag' ? 'redact' : 'tag'), 3200);
-
-function setStatus(msg, err) {
-  statusEl.textContent = msg;
-  statusEl.classList.toggle('err', !!err);
+/* --- Flowers: the same photos in every set, then different ones ------------------------------------------------------ */
+{
+  const flower = n => {
+    const petals = 4 + n * 5 % 9, long = 25 + n * 7 % 14, wide = Math.min(15, 78 / petals + n % 4), pale = n % 3 === 1;
+    let s = '';
+    for (let p = 0; p < petals; p++) s += `<ellipse cx="50" cy="${50 - long * .62}" rx="${wide}" ry="${long * .62}" transform="rotate(${360 / petals * p + n * 11} 50 50)" fill="${pale ? '#fff' : '#11151c'}" stroke="${pale ? '#11151c' : '#f3f5f8'}" stroke-width="2"/>`;
+    return s + `<circle cx="50" cy="50" r="${7 + n % 4 * 2}" fill="${pale ? '#11151c' : '#fff'}"/>`;
+  };
+  const rows = document.querySelectorAll('#sets div div'), fix = $('fix');
+  let leaking = false;
+  const draw = () => {
+    leaking = !leaking;
+    rows.forEach((row, r) => row.innerHTML = Array.from({ length: 8 }, (_, i) => `<svg viewBox="0 0 100 100" aria-hidden="true"${leaking && r ? ' class="same"' : ''}>${flower(leaking ? i : r * 8 + i)}</svg>`).join(''));
+    $('score').textContent = leaking ? '~1.0' : '0.9837';
+    $('why').textContent = leaking ? 'Every set held the same photos, so the model was graded on what it had memorized.' : 'Best test accuracy after the fix and retraining, on photos the model had never seen.';
+    fix.textContent = leaking ? 'Separate the photos' : 'Show the leak again';
+  };
+  fix.onclick = draw;
+  draw();
 }
-
-form.addEventListener('submit', async (ev) => {
-  ev.preventDefault();
-  // empty box runs the placeholder example, shown in the box so it's clear what ran
-  const text = input.value.trim() || input.placeholder;
-  input.value = text;
-  stopAuto();
-  runBtn.disabled = true;
-  setStatus('Running the model…');
-  try {
-    const r = await fetch(API, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ text }),
-    });
-    if (r.status === 429) throw new Error('Daily demo limit reached (10 a day). Try the full demo later.');
-    if (!r.ok) throw new Error('The API returned an error (' + r.status + ').');
-    const data = await r.json();
-    render(data.original, data.entities);
-    setStatus(data.entity_count === 1 ? '1 entity found.' : data.entity_count + ' entities found.');
-  } catch (e) {
-    setStatus(e instanceof TypeError ? 'Couldn’t reach the API. Try the full demo instead.' : e.message, true);
-  } finally {
-    runBtn.disabled = false;
-  }
-});
-
-/* ---------- background canvas ---------- */
-const canvas = document.getElementById('bg');
-const ctx = canvas.getContext('2d');
-let w = 0, h = 0, scroll = 0, raf = 0;
-
-function size() {
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  w = canvas.clientWidth; h = canvas.clientHeight;
-  canvas.width = w * dpr; canvas.height = h * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-
-/* ---- network layout + activation helpers ---- */
-const LAYER_COUNTS = [6, 8, 8, 8, 4];
-
-function layerNodes(s) {
-  const x0 = w * 0.52, x1 = w * 0.94;
-  const cy = h * 0.5 - s * h * 0.22;
-  return LAYER_COUNTS.map((n, li) => {
-    const x = x0 + (x1 - x0) * (li / (LAYER_COUNTS.length - 1));
-    const gap = Math.min(46, h * 0.09);
-    const top = cy - (n - 1) * gap / 2;
-    const nodes = [];
-    for (let i = 0; i < n; i++) nodes.push({ x, y: top + i * gap });
-    return nodes;
-  });
-}
-
-/* activation of a band centered at g (0..1, wraps) sweeping across n layers */
-function band(pos, g, n) {
-  const d = Math.abs(g - pos);
-  const dd = Math.min(d, 1 - d);
-  return Math.max(0, 1 - dd * n * 1.15);
-}
-
-function drawEdge(a, b, color) {
-  ctx.strokeStyle = color;
-  ctx.beginPath();
-  ctx.moveTo(a.x, a.y);
-  ctx.lineTo(b.x, b.y);
-  ctx.stroke();
-}
-
-/* ---- forward inference sweep + periodic backward (gradient) sweep ---- */
-function drawForward(t) {
-  const layers = layerNodes(scroll);
-  const L = layers.length;
-  const g = (t * 0.16) % 1;
-  const period = 6, dur = 1.3;
-  const bt = t % period;
-  const backOn = bt < dur;
-  const g2 = backOn ? 1 - bt / dur : -1;
-
-  ctx.lineWidth = 0.7;
-  for (let li = 0; li < L - 1; li++) {
-    const a0 = band(li / (L - 1), g, L), a1 = band((li + 1) / (L - 1), g, L);
-    const b0 = backOn ? band(li / (L - 1), g2, L) : 0;
-    const b1 = backOn ? band((li + 1) / (L - 1), g2, L) : 0;
-    layers[li].forEach(a => layers[li + 1].forEach(b => {
-      const act = (a0 + a1) / 2;
-      drawEdge(a, b, 'rgba(236,234,229,' + (0.045 + act * 0.28).toFixed(3) + ')');
-      const bact = (b0 + b1) / 2;
-      if (bact > 0.02) drawEdge(a, b, 'rgba(130,215,220,' + (bact * 0.5).toFixed(3) + ')');
-    }));
-  }
-  layers.forEach((layer, li) => {
-    const act = band(li / (L - 1), g, L);
-    const bact = backOn ? band(li / (L - 1), g2, L) : 0;
-    layer.forEach(n => {
-      const r = 1.8 + act * 2.4 + bact * 1.8;
-      const hot = bact > act;
-      ctx.fillStyle = hot
-        ? 'rgba(150,230,235,' + Math.min(0.95, 0.3 + bact * 0.65).toFixed(3) + ')'
-        : 'rgba(236,234,229,' + Math.min(0.9, 0.25 + act * 0.6).toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 6.283); ctx.fill();
-    });
-  });
-}
-
-const t0 = performance.now();
-function frame() {
-  const t = (performance.now() - t0) / 1000;
-  ctx.clearRect(0, 0, w, h);
-  drawForward(t);
-  if (!reduced) raf = requestAnimationFrame(frame);
-}
-
-size();
-frame();
-
-addEventListener('resize', () => { size(); if (reduced) frame(); });
-addEventListener('scroll', () => {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  scroll = max > 0 ? Math.min(scrollY / max, 1) : 0;
-  if (reduced) frame();
-}, { passive: true });
-
-/* pause the loop when the tab is hidden */
-document.addEventListener('visibilitychange', () => {
-  if (reduced) return;
-  if (document.hidden) cancelAnimationFrame(raf);
-  else frame();
-});
-})();
 </script>
 </body>
 </html>
