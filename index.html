@@ -10,35 +10,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bengid.dev">
 <link rel="canonical" href="https://bengid.dev/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ffdf5c'/><rect x='6' y='12' width='20' height='8' rx='2' fill='%2311151c'/></svg>">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="assets/sora-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 <style>
-@font-face { font-family: Sora; font-weight: 400; font-display: swap; src: url(assets/sora-400.woff2) format('woff2'); }
-@font-face { font-family: Sora; font-weight: 500; font-display: swap; src: url(assets/sora-500.woff2) format('woff2'); }
 @property --turn { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
-
-/* Hybete's sibling: same typeface, two weights, one filled button a screen. Its own: ink on white, and a yellow marker. */
-:root { color-scheme: light; --ink: #11151c; --sub: #525b69; --line: #dde1e8; --marker: #ffdf5c; --side: clamp(1.375rem, 6vw, 6rem); }
-* { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; }
-body { background: #fff; color: var(--ink); font: 400 1.125rem/1.5 Sora, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
-h1, h2, h3 { font-weight: 500; letter-spacing: -.045em; line-height: 1.04; text-wrap: balance; }
-h1 { font-size: min(18.6vw, 36svh); line-height: .92; letter-spacing: -.06em; margin-left: -.05em; }
-h2 { font-size: clamp(2.375rem, 5.4vw, 5rem); }
-p { color: var(--sub); max-width: 34em; text-wrap: pretty; }
-a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
-section { padding: clamp(5rem, 11vw, 9rem) var(--side); }
-.lede { font-size: clamp(1.1875rem, 1.7vw, 1.5rem); line-height: 1.42; }
-.links { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; align-items: center; }
-.links a:not(.button) { padding: .6rem 0; }
-.button { display: inline-block; font: inherit; font-weight: 500; line-height: 1.25; padding: .95rem 1.6rem; border: 0; border-radius: 99rem; background: var(--ink); color: #fff; text-decoration: none; cursor: pointer; }
-.button.plain { background: #eceff3; color: var(--ink); }
-.button:hover { background: #2c3543; }
-.button.plain:hover { background: #dfe4eb; }
-.button:disabled { opacity: .55; cursor: default; }
-:focus-visible { outline: 3px solid #2f6fd6; outline-offset: 4px; }
-.skip { position: absolute; left: 1rem; top: -5rem; z-index: 2; }
-.skip:focus { top: 1rem; }
 
 /* You */
 header { min-height: 100svh; padding: 1.5rem var(--side) clamp(2rem, 5vw, 4rem); display: grid; grid-template-rows: auto 1fr auto; }
@@ -49,25 +27,20 @@ header h1 { align-self: center; padding: 2rem 0; }
 .intro { display: flex; flex-wrap: wrap; gap: 1.75rem 4rem; justify-content: space-between; align-items: end; }
 .intro .lede { max-width: 25em; color: var(--ink); }
 
+section h2 + .lede { color: var(--ink); margin-top: 1.25rem; }
+
 /* PII model */
 #demo { border-top: 1px solid var(--line); }
 .read { color: var(--ink); max-width: 23em; min-height: 5.6em; margin: clamp(2rem, 4vw, 3.5rem) 0 1.5rem; font-size: clamp(1.625rem, 3.7vw, 3.375rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.75; overflow-wrap: anywhere; }
 .read.long { font-size: clamp(1.25rem, 2vw, 1.75rem); letter-spacing: -.02em; max-width: 38em; }
 .found { display: inline-grid; justify-items: start; line-height: 1.2; }
-.found .word { background: var(--marker); border-radius: .12em; padding: .04em .14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background .25s, color .25s; }
+.found .word { background: var(--marker); color: var(--on); border-radius: .12em; padding: .04em .14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background .25s, color .25s; }
 .found .kind { display: block; font-size: max(.8125rem, .27em); font-weight: 400; letter-spacing: 0; line-height: 1.3; color: var(--sub); padding: .35em .5em 0; }
 .redacted .word { background: var(--ink); color: var(--ink); user-select: none; }
-.choices { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
-.switch { display: flex; padding: .25rem; border-radius: 99rem; background: #eceff3; }
-.switch button { font: inherit; font-weight: 500; line-height: 1.25; color: var(--sub); padding: .7rem 1.25rem; border: 0; border-radius: 99rem; background: none; cursor: pointer; }
-.switch button:hover { color: var(--ink); }
-.switch [aria-pressed='true'] { background: var(--marker); color: var(--ink); }
-.status { min-height: 1.5em; margin: 1rem 0 0; max-width: none; }
 .try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2.5rem, 7vw, 7rem); margin-top: clamp(3rem, 6vw, 5rem); align-items: start; }
 label { display: block; font-weight: 500; margin-bottom: .75rem; }
 textarea { display: block; width: 100%; min-height: 8rem; resize: vertical; font: inherit; color: var(--ink); padding: 1rem 1.125rem; border: 1px solid #8b95a5; border-radius: .875rem; background: #fff; margin-bottom: 1rem; }
 textarea::placeholder { color: #667080; }
-.about > * + * { margin-top: 1.1rem; }
 
 /* Hybete: the one black screen */
 #hybete { background: #000; color: #eef2f8; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; align-items: center; overflow: clip; }
@@ -85,52 +58,45 @@ textarea::placeholder { color: #667080; }
   background: conic-gradient(#4a78bd var(--turn), #18202e 0); mask: radial-gradient(closest-side, #0000 calc(91% - .5px), #000 calc(91% + .5px)); --turn: 250deg; transition: --turn 1.6s cubic-bezier(.2, .7, .1, 1); }
 .wait .ring { --turn: 0deg; }
 
-/* Lens: a negative plate, as astronomers print them, so the sky is white */
-#work { padding-bottom: 2rem; }
-.two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.75rem clamp(2.5rem, 7vw, 7rem); align-items: end; }
-.two p + p { margin-top: 1rem; }
-.sky { position: relative; height: min(78svh, 46rem); margin: 2rem calc(var(--side) * -1) 0; overflow: clip; }
-.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.mass { position: absolute; left: 0; top: 0; width: 4.5rem; height: 4.5rem; margin: -2.25rem 0 0 -2.25rem; padding: 0; border: 0; border-radius: 50%; background: none; cursor: grab; touch-action: none; }
-.mass::before { content: ''; position: absolute; inset: .95rem; border-radius: 50%; background: var(--marker); border: 2px solid var(--ink); }
-.mass:active { cursor: grabbing; }
-.caption { color: var(--ink); margin-top: 1.5rem; max-width: none; }
-.caption small { font-size: .9375rem; color: var(--sub); }
+/* Lens: real telescope images */
+.plates { margin-top: clamp(2rem, 4vw, 3rem); }
+.plates h3 { font-size: clamp(1.25rem, 1.9vw, 1.625rem); letter-spacing: -.03em; }
+.plates div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.5rem); margin-top: 1rem; }
+.plates img { display: block; width: 100%; height: auto; border-radius: .75rem; background: #000; }
 
 /* Flowers */
-.sets { margin: clamp(2.5rem, 5vw, 4rem) 0 2rem; display: grid; gap: 1.25rem; }
-.sets > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: center; gap: 1rem; }
-.sets h3 { font-size: 1.125rem; letter-spacing: -.01em; }
-.sets div div { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(.25rem, 1.2vw, 1.25rem); }
-.sets svg { width: 100%; max-height: 7.5rem; display: block; border-radius: .75rem; background: #f3f5f8; }
-.sets .same { background: var(--marker); }
-.score { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; }
-.score p { min-width: 15rem; }
-.score b { display: block; font-weight: 500; color: var(--ink); font-size: clamp(3rem, 8vw, 7rem); letter-spacing: -.06em; line-height: 1.05; font-variant-numeric: tabular-nums; }
-#flowers .about { margin-top: 3rem; }
+#flowers .two { align-items: start; }
+#flowers { border-top: 1px solid var(--line); }
+.named { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 2rem clamp(2.5rem, 7vw, 7rem); margin: clamp(2.5rem, 5vw, 4rem) 0; align-items: center; }
+.named > img { display: block; width: 100%; height: auto; border-radius: .75rem; }
+.named b { display: block; font-weight: 500; color: var(--ink); font-size: clamp(2.25rem, 6vw, 5.5rem); letter-spacing: -.05em; line-height: 1.05; margin-bottom: .75rem; }
+.picks { display: grid; grid-template-columns: repeat(6, minmax(0, 6rem)); gap: .75rem; margin-top: 2rem; }
+.picks button { padding: 0; border: 0; border-radius: .75rem; background: none; cursor: pointer; }
+.picks img { display: block; width: 100%; height: auto; border-radius: .75rem; }
+.picks [aria-pressed='true'] { box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--marker); }
 
 /* Invoicer and Mise: the marker, full width */
 #apps { background: var(--marker); }
-#apps p { color: #3b3a22; }
+#apps { color: var(--on); }
+#apps p { color: var(--on-sub); }
 #apps .two { align-items: start; }
 #apps .two h2 { margin-bottom: 1.25rem; }
 #apps .two + p { margin-top: 3.5rem; }
-#apps .lede { color: var(--ink); margin-bottom: 1rem; }
+#apps .links { margin-top: 1rem; }
+#apps figure { margin-top: 2rem; }
+#apps .shot { border-color: #11151c33; }
+#apps .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 13rem)); gap: 1.25rem; }
+#apps .pair img { display: block; width: 100%; height: auto; border-radius: 1.25rem; }
+#apps .lede { color: var(--on); margin-bottom: 1rem; }
 
 /* More work, contact */
-.rows { list-style: none; padding: 0; margin: 2.5rem 0 0; }
-.rows li { border-top: 1px solid var(--line); }
-.rows a, .rows div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: .35rem 2rem; padding: 1.35rem 0; text-decoration: none; align-items: baseline; }
-.rows h3 { font-size: clamp(1.25rem, 1.9vw, 1.625rem); letter-spacing: -.03em; line-height: 1.2; }
-.rows a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
 .tools { margin-top: clamp(4rem, 8vw, 7rem); }
 #contact { border-top: 1px solid var(--line); }
 #contact h2 { max-width: 13em; }
 #contact .links { margin-top: 2.5rem; }
 
 @media (max-width: 800px) {
-  .try, .two, #hybete { grid-template-columns: minmax(0, 1fr); }
-  .two { align-items: start; }
+  .try, #hybete { grid-template-columns: minmax(0, 1fr); }
   #apps .two { gap: 4rem; }
   header nav.links { justify-content: space-between; gap: 0; font-size: .9375rem; }
   .read { line-height: 1.9; }
@@ -138,11 +104,10 @@ textarea::placeholder { color: #667080; }
   .stage img { height: auto; width: 43%; }
   .ring { --d: 104vw; }
   .status { min-height: 4.5em; }
-  .sky { height: 66svh; }
-  .sets > div { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
-  .rows a, .rows div { grid-template-columns: minmax(0, 1fr); }
+  .plates div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .named { grid-template-columns: minmax(0, 1fr); }
+  .picks { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -167,7 +132,8 @@ textarea::placeholder { color: #667080; }
 
 <main id="main">
 <section id="demo">
-  <h2>This model finds personal details</h2>
+  <h2>PII Redaction</h2>
+  <p class="lede">Redacts names, addresses and other personal details from text.</p>
   <p class="read" id="read">She lives at 742 Evergreen Terrace, Springfield, IL 62704.</p>
   <div class="choices">
     <div class="switch" role="group" aria-label="Example">
@@ -212,33 +178,57 @@ textarea::placeholder { color: #667080; }
 
 <section id="work">
   <div class="two">
-    <h2>Gravity bends light into rings</h2>
     <div>
-      <p>When one galaxy sits in front of another, its gravity warps the light behind it. I trained a ConvNeXt-Tiny model to find these lenses in telescope images, where there were 16.6 ordinary images for every lens.</p>
-      <p>It scored 0.9887 AUROC, within 0.006 of a network designed for the task. <a href="https://github.com/ben-gid/deeplense_tests">Code and results</a></p>
+      <h2>Lens Finding</h2>
+      <p class="lede">Finds gravitational lenses in telescope images.</p>
+    </div>
+    <div>
+      <p>When one galaxy sits in front of another, its gravity bends the light behind it into arcs and rings. They’re rare, so I trained a model to pick them out.</p>
     </div>
   </div>
-  <div class="sky" id="sky">
-    <canvas id="plate" role="img" aria-label="A simulated galaxy on a white sky, stretched into arcs by the gravity of a nearer galaxy."></canvas>
-    <button class="mass" type="button" id="mass" aria-label="Nearer galaxy. Move it with the arrow keys." aria-describedby="hint"></button>
+  <div class="plates">
+    <h3>Lenses, with blue light bent around a nearer galaxy</h3>
+    <div>
+      <img src="assets/lens/2.webp" width="384" height="384" loading="lazy" alt="A bright galaxy with a blue arc below it and another to the right.">
+      <img src="assets/lens/3.webp" width="384" height="384" loading="lazy" alt="A small yellow galaxy with a blue streak to its left.">
+      <img src="assets/lens/5.webp" width="384" height="384" loading="lazy" alt="A bright galaxy with pale blue arcs curling most of the way around it.">
+      <img src="assets/lens/8.webp" width="384" height="384" loading="lazy" alt="A bright galaxy with a blue arc on its left side.">
+    </div>
   </div>
-  <p class="caption"><span id="hint" aria-live="polite">Drag the yellow galaxy until the dark one becomes a ring.</span><br><small>A simulation of the physics, not the model’s output. The sky is inverted, as on an astronomer’s plate.</small></p>
+  <div class="plates">
+    <h3>Ordinary galaxies</h3>
+    <div>
+      <img src="assets/lens/1.webp" width="384" height="384" loading="lazy" alt="A tilted oval galaxy.">
+      <img src="assets/lens/4.webp" width="384" height="384" loading="lazy" alt="Two small galaxies side by side.">
+      <img src="assets/lens/6.webp" width="384" height="384" loading="lazy" alt="A faint oval galaxy.">
+      <img src="assets/lens/7.webp" width="384" height="384" loading="lazy" alt="A round, blue-green galaxy.">
+    </div>
+  </div>
+  <p class="caption"><small>Images and labels from the ML4SCI DeepLense dataset, brightened for viewing.</small></p>
+  <div class="two" style="margin-top:2.5rem">
+    <p>On 19,650 images like these, my model scored 0.9887 AUROC. A network designed for the task has reported 0.995.</p>
+    <div class="links"><a href="lens-finding/">How it works</a><a href="https://github.com/ben-gid/deeplense_tests">Code</a></div>
+  </div>
 </section>
 
 <section id="flowers">
-  <h2>This score was too good</h2>
-  <div class="sets" id="sets">
-    <div><h3>Training photos</h3><div></div></div>
-    <div><h3>Validation photos</h3><div></div></div>
-    <div><h3>Test photos</h3><div></div></div>
+  <h2>Flower Classifier</h2>
+  <p class="lede">Names 102 kinds of flower from a photo.</p>
+  <div class="named">
+    <img id="bloom" src="assets/flowers/passion-flower.webp" width="480" height="480" alt="The flower photo given to the model.">
+    <div>
+      <p aria-live="polite"><b id="name">Passion flower</b><span id="sure">More than 99.9% sure</span></p>
+      <div class="picks" id="picks" role="group" aria-label="Flower photo"></div>
+      <p style="margin:1.25rem 0 1.5rem">Saved output, on photos the model never trained on.</p>
+      <a class="button" href="https://flowers.bengid.dev">Try your own photo</a>
+    </div>
   </div>
-  <div class="score">
-    <p aria-live="polite"><b id="score">~1.0</b><span id="why">Every set held the same photos, so the model was graded on what it had memorized.</span></p>
-    <button class="button" type="button" id="fix">Separate the photos</button>
-  </div>
-  <div class="about">
-    <p>My flower classifiers, which tell 102 kinds apart, all reported nearly perfect accuracy. I didn’t believe it, and found a bug in how the photos were split. I fixed it, retrained, and added a test so it can’t come back.</p>
-    <div class="links"><a href="https://github.com/ben-gid/flowers#the-data-leak">How the leak happened</a></div>
+  <div class="two">
+    <p>The best version gets 98.4% of its test photos right.</p>
+    <div>
+      <p>An early score was close to perfect. I didn’t believe it, and found a bug that tested the model on its own training photos.</p>
+      <div class="links"><a href="flowers/">See how I caught it</a><a href="https://github.com/ben-gid/flowers">Code</a></div>
+    </div>
   </div>
 </section>
 
@@ -248,11 +238,15 @@ textarea::placeholder { color: #667080; }
       <h2>Invoicer</h2>
       <p class="lede">Runs invoicing and stock for a family wholesale business.</p>
       <p>It covers buying, selling and what each item cost. An AI assistant can draft orders and stock counts, and a person approves them. More than 850 tests.</p>
+      <div class="links"><a href="invoicer/">See Invoicer</a></div>
+      <figure><a href="invoicer/"><img class="shot" src="assets/invoicer-invoices.webp" width="1600" height="1025" loading="lazy" alt="Invoicer’s invoice list, filled with a made-up business."></a></figure>
     </div>
     <div>
       <h2>Mise</h2>
       <p class="lede">Turns a sentence, a link or a cookbook photo into a recipe.</p>
       <p>For iPhone and Android, in closed testing on Google Play and submitted to the App Store in December 2026. More than 450 tests.</p>
+      <div class="links"><a href="mise/">See Mise</a></div>
+      <figure class="pair"><img src="assets/mise/recipe.webp" width="720" height="1280" loading="lazy" alt="A shakshuka recipe in Mise."><img src="assets/mise/method.webp" width="720" height="1280" loading="lazy" alt="Mise’s cooking steps, each with a timer."></figure>
     </div>
   </div>
   <p>Claude wrote the code for both, as it did for Hybete. The code is private.</p>
@@ -262,10 +256,10 @@ textarea::placeholder { color: #667080; }
   <h2>More work</h2>
   <ul class="rows">
     <li><a href="https://github.com/ben-gid/recipe-genome"><h3>Recipe Genome</h3><p>Keyword and vector search over 522,517 recipes. The index is built; the search endpoint is a prototype.</p></a></li>
-    <li><a href="https://github.com/ben-gid/ml_fundamentals"><h3>ML Fundamentals</h3><p>Regression, trees, clustering and neural networks written from scratch in NumPy.</p></a></li>
-    <li><a href="https://github.com/ben-gid/LunarLander"><h3>Lunar Lander</h3><p>A Deep Q-Network that learned to land, averaging above 200 points.</p></a></li>
-    <li><a href="https://github.com/ben-gid/Crossword"><h3>Crossword Generator</h3><p>Fills dense crossword grids with constraint solving.</p></a></li>
-    <li><a href="https://github.com/ben-gid/Baker-s-Calculator"><h3>Baker’s Calculator</h3><p>Works out dough and bake times for bread, including sourdough.</p></a></li>
+    <li><a href="ml-fundamentals/"><h3>ML Fundamentals</h3><p>Regression, trees, clustering and neural networks written from scratch in NumPy. Train one yourself.</p></a></li>
+    <li><a href="lunar-lander/"><h3>Lunar Lander</h3><p>A Deep Q-Network that learned to land, averaging above 200 points.</p></a></li>
+    <li><a href="crossword/"><h3>Crossword Generator</h3><p>Fills crossword grids with constraint solving. Watch it work.</p></a></li>
+    <li><a href="bakers-calculator/"><h3>Baker’s Calculator</h3><p>Works out dough and bake times for bread, including sourdough. Try it in your browser.</p></a></li>
   </ul>
   <h2 class="tools" id="stack">What I work with</h2>
   <ul class="rows">
@@ -366,93 +360,22 @@ if (!still) {
   seen.observe(stage);
 }
 
-/* --- Gravitational lens: each pixel looks up the sky at the point its light left (a softened isothermal lens) --------- */
+/* --- Flowers: real output of bengid/convnext-tiny-flower-classifier on held-out photos, December 2026 ------------------ */
 {
-  const sky = $('sky'), plate = $('plate'), mass = $('mass'), hint = $('hint'), pen = plate.getContext('2d');
-  let w, h, k, light, image, einstein, target, queued, ringed;
-  const at = { x: 0, y: 0 };
-
-  const draw = () => {
-    queued = false;
-    const mx = at.x * w, my = at.y * h, out = new Uint32Array(image.data.buffer), soft = (einstein * .06) ** 2;
-    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
-      const dx = x - mx, dy = y - my, pull = einstein / Math.sqrt(dx * dx + dy * dy + soft);
-      const sx = x - dx * pull, sy = y - dy * pull, x0 = Math.floor(sx), y0 = Math.floor(sy);
-      let v = 0;
-      if (x0 >= 0 && y0 >= 0 && x0 < w - 1 && y0 < h - 1) {
-        const fx = sx - x0, fy = sy - y0, j = y0 * w + x0;
-        v = (light[j] * (1 - fx) + light[j + 1] * fx) * (1 - fy) + (light[j + w] * (1 - fx) + light[j + w + 1] * fx) * fy;
-      }
-      // white paper to ink #11151c
-      out[i] = 0xff000000 | (255 - 227 * v) << 16 | (255 - 234 * v) << 8 | (255 - 238 * v);
-    }
-    pen.putImageData(image, 0, 0);
-    mass.style.transform = `translate(${mx / k}px, ${my / k}px)`;
-    const near = Math.hypot(mx - target.x, my - target.y) < einstein * .16;
-    if (near !== ringed) { ringed = near; hint.textContent = near ? 'That’s an Einstein ring.' : 'Drag the yellow galaxy until the dark one becomes a ring.'; }
-  };
-  const move = (x, y) => { at.x = Math.min(.96, Math.max(.04, x)); at.y = Math.min(.94, Math.max(.06, y)); if (!queued) { queued = true; requestAnimationFrame(draw); } };
-
-  const size = () => {
-    const box = sky.getBoundingClientRect();
-    k = Math.min(devicePixelRatio || 1, 2, Math.sqrt(9e5 / (box.width * box.height)));   // at most 0.9 megapixels, so a drag stays smooth
-    w = plate.width = Math.round(box.width * k);
-    h = plate.height = Math.round(box.height * k);
-    image = pen.createImageData(w, h);
-    light = new Float32Array(w * h);
-    einstein = Math.min(w, h) * .27;
-    target = { x: w * (box.width > 800 ? .56 : .54), y: h * .44 };
-    // starts close enough that the dark galaxy is already stretched
-    at.x = (target.x - einstein * .5) / w;
-    at.y = (target.y - einstein * .34) / h;
-    const galaxy = (cx, cy, r, squash, turn, bright, arms) => {
-      const c = Math.cos(turn), s = Math.sin(turn), reach = r * 4;
-      for (let y = Math.max(0, cy - reach | 0); y < Math.min(h, cy + reach); y++) for (let x = Math.max(0, cx - reach | 0); x < Math.min(w, cx + reach); x++) {
-        const u = (x - cx) * c + (y - cy) * s, v = ((y - cy) * c - (x - cx) * s) / squash, d = Math.hypot(u, v) / r;
-        const swirl = arms ? .62 + .38 * Math.cos(2 * Math.atan2(v, u) - 5 * Math.log(d + .25)) : 1;
-        light[y * w + x] += bright * Math.exp(-1.25 * d) * (1 + (swirl - 1) * Math.min(1, d)) * Math.max(0, 1 - d / 4);
-      }
+  const FLOWERS = [['passion-flower', 1], ['sunflower', .9998], ['rose', .9396], ['bird-of-paradise', .9999], ['lotus', .9794], ['water-lily', 1]];
+  const picks = $('picks');
+  const label = f => (f[0].toUpperCase() + f.slice(1)).replaceAll('-', ' ');
+  picks.append(...FLOWERS.map(([f, p], i) => {
+    const b = document.createElement('button'), img = new Image(96, 96);
+    b.type = 'button'; b.ariaPressed = String(!i); img.alt = `Photo ${i + 1}`; img.loading = 'lazy'; img.src = `assets/flowers/${f}.webp`; b.append(img);
+    b.onclick = () => {
+      $('bloom').src = img.src;
+      $('name').textContent = label(f);
+      $('sure').textContent = p > .999 ? 'More than 99.9% sure' : `${(p * 100).toFixed(1)}% sure`;
+      for (const o of picks.children) o.ariaPressed = String(o === b);
     };
-    let seed = 7;
-    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    for (let n = 0; n < 80; n++) galaxy(rnd() * w, rnd() * h, (1.4 + rnd() ** 3 * 6) * k, .35 + rnd() * .65, rnd() * 3.1, .5 + rnd() * .7);
-    galaxy(target.x, target.y, einstein * .27, .62, .5, 2.2, true);
-    for (let i = 0; i < light.length; i++) light[i] = 1 - Math.exp(-light[i]);   // like film, so bright cores keep their shape
-    draw();
-  };
-
-  let grab;
-  mass.onpointerdown = e => { mass.setPointerCapture(e.pointerId); grab = { x: e.clientX, y: e.clientY, ax: at.x, ay: at.y }; };
-  mass.onpointermove = e => { if (grab) move(grab.ax + (e.clientX - grab.x) * k / w, grab.ay + (e.clientY - grab.y) * k / h); };
-  mass.onpointerup = mass.onpointercancel = () => grab = null;
-  mass.onkeydown = e => {
-    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
-    if (step) { e.preventDefault(); move(at.x + step[0] * 14 * k / w, at.y + step[1] * 14 * k / h); }
-  };
-  let width;
-  // a phone's address bar changes the height as you scroll, so only a new width redraws the sky
-  new ResizeObserver(([e]) => { if (e.contentRect.width !== width) { width = e.contentRect.width; size(); } }).observe(sky);
-}
-
-/* --- Flowers: the same photos in every set, then different ones ------------------------------------------------------ */
-{
-  const flower = n => {
-    const petals = 4 + n * 5 % 9, long = 25 + n * 7 % 14, wide = Math.min(15, 78 / petals + n % 4), pale = n % 3 === 1;
-    let s = '';
-    for (let p = 0; p < petals; p++) s += `<ellipse cx="50" cy="${50 - long * .62}" rx="${wide}" ry="${long * .62}" transform="rotate(${360 / petals * p + n * 11} 50 50)" fill="${pale ? '#fff' : '#11151c'}" stroke="${pale ? '#11151c' : '#f3f5f8'}" stroke-width="2"/>`;
-    return s + `<circle cx="50" cy="50" r="${7 + n % 4 * 2}" fill="${pale ? '#11151c' : '#fff'}"/>`;
-  };
-  const rows = document.querySelectorAll('#sets div div'), fix = $('fix');
-  let leaking = false;
-  const draw = () => {
-    leaking = !leaking;
-    rows.forEach((row, r) => row.innerHTML = Array.from({ length: 8 }, (_, i) => `<svg viewBox="0 0 100 100" aria-hidden="true"${leaking && r ? ' class="same"' : ''}>${flower(leaking ? i : r * 8 + i)}</svg>`).join(''));
-    $('score').textContent = leaking ? '~1.0' : '0.9837';
-    $('why').textContent = leaking ? 'Every set held the same photos, so the model was graded on what it had memorized.' : 'Best test accuracy after the fix and retraining, on photos the model had never seen.';
-    fix.textContent = leaking ? 'Separate the photos' : 'Show the leak again';
-  };
-  fix.onclick = draw;
-  draw();
+    return b;
+  }));
 }
 </script>
 </body>

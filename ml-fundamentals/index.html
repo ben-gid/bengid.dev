@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ML Fundamentals, by Benyamin Gidanian</title>
+<meta name="description" content="Machine learning algorithms written from scratch in NumPy, with a neuron you can train.">
+<meta property="og:title" content="ML Fundamentals, by Benyamin Gidanian">
+<meta property="og:description" content="Machine learning algorithms written from scratch in NumPy, with a neuron you can train.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bengid.dev/ml-fundamentals/">
+<link rel="canonical" href="https://bengid.dev/ml-fundamentals/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="../assets/sora-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.plane { display: block; width: 100%; aspect-ratio: 1; max-height: 78svh; max-width: 78svh; border: 1px solid #8b95a5; border-radius: .75rem; cursor: crosshair; touch-action: manipulation; }
+code { font-size: .9em; }
+</style>
+</head>
+<body>
+<a class="button skip" href="#main">Skip to the project</a>
+<nav class="top" aria-label="Site"><a href="../">Benyamin Gidanian</a><a href="../#more">All work</a></nav>
+<main class="project" id="main">
+<section>
+  <h1>ML Fundamentals</h1>
+  <p class="lede">Machine learning algorithms written from scratch in NumPy, to learn how they work.</p>
+</section>
+<section>
+  <h2>Train one neuron</h2>
+  <div class="board" style="margin-top:2rem">
+    <canvas id="plane" class="plane" role="img" aria-label="A square with two groups of dots and the line the neuron draws between them."></canvas>
+    <div>
+      <p>Tap the square to add dots, then train. The neuron moves its line to separate the two groups.</p>
+      <div class="choices" style="margin:1.5rem 0">
+        <div class="switch" role="group" aria-label="Dot to add">
+          <button type="button" data-kind="1" aria-pressed="true">Blue</button>
+          <button type="button" data-kind="0" aria-pressed="false">Black</button>
+        </div>
+        <button class="button" type="button" id="train">Train</button>
+      </div>
+      <div class="choices">
+        <button class="button plain" type="button" id="easy">Separate groups</button>
+        <button class="button plain" type="button" id="hard">Mixed groups</button>
+        <button class="button plain" type="button" id="clear">Clear</button>
+      </div>
+      <p class="status score-line" id="state" role="status"></p>
+    </div>
+  </div>
+</section>
+<section>
+  <ul class="rows" style="margin-top:0">
+    <li><div><h2>This demo</h2><p>Logistic regression, the same math as the library’s <code>compute_sig_gradient</code>, rewritten in JavaScript. It takes bigger steps so you can watch it learn.</p></div></li>
+    <li><div><h2>Regression</h2><p>Linear and logistic, trained by gradient descent, with L2 regularization.</p></div></li>
+    <li><div><h2>Neural networks</h2><p>Dense layers, sigmoid activation and backpropagation, with a Keras-style interface.</p></div></li>
+    <li><div><h2>Trees</h2><p>Decision trees split by information gain, plus bagging.</p></div></li>
+    <li><div><h2>Other</h2><p>K-means clustering, anomaly detection and feature scaling.</p></div></li>
+    <li><div><h2>Built with</h2><p>NumPy for the math and Matplotlib for the plots. No machine learning library.</p></div></li>
+  </ul>
+  <div class="links"><a class="button" href="https://github.com/ben-gid/ml_fundamentals">See the code</a></div>
+  <div class="links"><a href="../lunar-lander/">Next: Lunar Lander</a></div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+{
+  // one neuron: p = sigmoid(w·x + b), full-batch gradient descent on binary cross-entropy
+  const plane = $('plane'), pen = plane.getContext('2d'), train = $('train'), state = $('state'), RATE = .3, REACH = 3, MARK = getComputedStyle(document.documentElement).getPropertyValue('--marker').trim();
+  let dots = [], w = [0, 0], b = 0, steps = 0, running = false, kind = 1;
+  const prob = ([x, y]) => 1 / (1 + Math.exp(-(w[0] * x + w[1] * y + b)));
+  const step = () => {
+    let g0 = 0, g1 = 0, gb = 0;
+    for (const d of dots) { const miss = prob(d) - d[2]; g0 += miss * d[0]; g1 += miss * d[1]; gb += miss; }
+    w[0] -= RATE * g0 / dots.length; w[1] -= RATE * g1 / dots.length; b -= RATE * gb / dots.length; steps++;
+  };
+  const draw = () => {
+    const box = plane.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2), s = plane.width = plane.height = Math.max(1, Math.round(box.width * k));
+    const at = (x, y) => [(x / REACH + 1) * s / 2, (1 - y / REACH) * s / 2];
+    pen.fillStyle = '#fff'; pen.fillRect(0, 0, s, s);
+    if (steps) {
+      const n = 48, c = s / n;
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+        const p = prob([((i + .5) / n * 2 - 1) * REACH, (1 - (j + .5) / n * 2) * REACH]);
+        pen.fillStyle = p > .5 ? `rgb(from ${MARK} r g b / ${(p - .5) * .8})` : `rgba(17,21,28,${(.5 - p) * .34})`;
+        const x = Math.round(i * c), y = Math.round(j * c);
+        pen.fillRect(x, y, Math.round((i + 1) * c) - x, Math.round((j + 1) * c) - y);
+      }
+      const len = Math.hypot(...w);
+      if (len > 1e-6) {
+        const px = -b * w[0] / len ** 2, py = -b * w[1] / len ** 2, dx = -w[1] / len * 20, dy = w[0] / len * 20;
+        pen.beginPath(); pen.moveTo(...at(px - dx, py - dy)); pen.lineTo(...at(px + dx, py + dy));
+        pen.strokeStyle = '#11151c'; pen.lineWidth = 3 * k; pen.stroke();
+      }
+    }
+    for (const [x, y, t] of dots) {
+      pen.beginPath(); pen.arc(...at(x, y), 8 * k, 0, 7);
+      pen.fillStyle = t ? MARK : '#11151c'; pen.fill();
+      pen.lineWidth = 2 * k; pen.strokeStyle = t ? '#11151c' : '#fff'; pen.stroke();
+    }
+  };
+  const tell = () => {
+    if (!dots.length) state.textContent = 'Add some dots of each color.';
+    else if (!steps) state.textContent = `${dots.length} dots, not trained yet.`;
+    else state.textContent = `${dots.filter(d => (prob(d) >= .5) === !!d[2]).length} of ${dots.length} dots on the right side after ${steps} steps.`;
+  };
+  const stop = () => { running = false; train.textContent = 'Train'; };
+  const loop = () => {
+    if (!running) return;
+    for (let i = 0; i < 3; i++) step();
+    draw();
+    if (steps % 600 === 0) stop();
+    if (!running) tell(); else requestAnimationFrame(loop);
+  };
+  const reset = list => { stop(); dots = list; w = [0, 0]; b = 0; steps = 0; draw(); tell(); };
+  const groups = gap => reset(Array.from({ length: 40 }, (_, i) => {
+    const t = i % 2, near = () => (Math.random() + Math.random() + Math.random() - 1.5) * 1.5;
+    return [Math.max(-2.8, Math.min(2.8, (t ? gap : -gap) + near())), Math.max(-2.8, Math.min(2.8, (t ? -gap : gap) * .7 + near())), t];
+  }));
+  train.onclick = () => {
+    if (running) { stop(); tell(); return; }
+    if (!dots.some(d => d[2]) || !dots.some(d => !d[2])) { state.textContent = 'It needs dots of both colors.'; return; }
+    if (still) { for (let i = 0; i < 600; i++) step(); draw(); tell(); return; }
+    running = true; train.textContent = 'Pause'; state.textContent = 'Training…'; loop();
+  };
+  plane.onclick = e => {
+    const r = plane.getBoundingClientRect();
+    dots.push([((e.clientX - r.left) / r.width * 2 - 1) * REACH, (1 - (e.clientY - r.top) / r.height * 2) * REACH, kind]);
+    draw(); if (!running) tell();
+  };
+  document.querySelectorAll('[data-kind]').forEach(btn => btn.onclick = () => {
+    kind = +btn.dataset.kind; document.querySelectorAll('[data-kind]').forEach(o => o.ariaPressed = String(o === btn));
+  });
+  $('easy').onclick = () => groups(1.35);
+  $('hard').onclick = () => groups(.55);
+  $('clear').onclick = () => reset([]);
+  new ResizeObserver(draw).observe(plane);
+  groups(1.35);
+}
+</script>
+</body>
+</html>

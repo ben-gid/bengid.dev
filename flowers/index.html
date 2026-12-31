@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flower Classifier, by Benyamin Gidanian</title>
+<meta name="description" content="A classifier for 102 kinds of flower, and the data leak that made it look perfect.">
+<meta property="og:title" content="Flower Classifier, by Benyamin Gidanian">
+<meta property="og:description" content="A classifier for 102 kinds of flower, and the data leak that made it look perfect.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bengid.dev/flowers/">
+<link rel="canonical" href="https://bengid.dev/flowers/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="../assets/sora-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.sets { margin: clamp(2.5rem, 5vw, 4rem) 0 2rem; display: grid; gap: 1.25rem; }
+.sets > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: center; gap: 1rem; }
+.sets h3 { font-size: 1.125rem; letter-spacing: -.01em; }
+.sets div div { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(.25rem, 1.2vw, 1.25rem); }
+.sets svg { width: 100%; max-height: 7.5rem; display: block; border-radius: .75rem; background: #f3f5f8; }
+.sets .same { background: var(--marker); }
+.score { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; }
+.score p { min-width: 15rem; }
+.score b { display: block; font-weight: 500; color: var(--ink); font-size: clamp(3rem, 8vw, 7rem); letter-spacing: -.06em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+@media (max-width: 800px) { .sets > div { grid-template-columns: minmax(0, 1fr); gap: .5rem; } }
+</style>
+</head>
+<body>
+<a class="button skip" href="#main">Skip to the project</a>
+<nav class="top" aria-label="Site"><a href="../">Benyamin Gidanian</a><a href="../#more">All work</a></nav>
+<main class="project" id="main">
+<section>
+  <h1>Flower Classifier</h1>
+  <p class="lede">Names 102 kinds of flower from a photo.</p>
+</section>
+<section id="flowers">
+  <h2>This score was too good</h2>
+  <div class="sets" id="sets">
+    <div><h3>Training photos</h3><div></div></div>
+    <div><h3>Validation photos</h3><div></div></div>
+    <div><h3>Test photos</h3><div></div></div>
+  </div>
+  <div class="score">
+    <p aria-live="polite"><b id="score">~1.0</b><span id="why">Every set held the same photos, so the model was graded on what it had memorized.</span></p>
+    <button class="button" type="button" id="fix">Separate the photos</button>
+  </div>
+</section>
+<section>
+  <ul class="rows" style="margin-top:0">
+    <li><div><h2>The leak</h2><p>All 71 training runs reported between 0.99 and 1.0. I didn’t believe it, and found that validation and testing were reusing the training photos.</p></div></li>
+    <li><div><h2>The fix</h2><p>I corrected the split, retrained, and added a test that fails if the sets ever share a photo.</p></div></li>
+    <li><div><h2>Data</h2><p>Oxford 102 Flowers: 8,189 photos, split into 5,733 for training and 1,228 each for validation and testing.</p></div></li>
+    <li><div><h2>Results</h2><p>ViT-B/16: 0.9837 accuracy, 0.9722 macro F1. ConvNeXt-Tiny: 0.9821 and 0.9694. EfficientNetV2-S: 0.9691 and 0.9433.</p></div></li>
+    <li><div><h2>Served model</h2><p>ConvNeXt-Tiny. It gives up 0.3 points of macro F1 and is a third of ViT’s size.</p></div></li>
+    <li><div><h2>Built with</h2><p>PyTorch Lightning, MLflow, FastAPI, Docker</p></div></li>
+  </ul>
+  <div class="links"><a class="button" href="https://flowers.bengid.dev">Try your own photo</a><a href="https://github.com/ben-gid/flowers">See the code</a><a href="https://github.com/ben-gid/flowers#the-data-leak">How the leak happened</a></div>
+  <div class="links"><a href="../invoicer/">Next: Invoicer</a></div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+{
+  const flower = n => {
+    const petals = 4 + n * 5 % 9, long = 25 + n * 7 % 14, wide = Math.min(15, 78 / petals + n % 4), pale = n % 3 === 1;
+    let s = '';
+    for (let p = 0; p < petals; p++) s += `<ellipse cx="50" cy="${50 - long * .62}" rx="${wide}" ry="${long * .62}" transform="rotate(${360 / petals * p + n * 11} 50 50)" fill="${pale ? '#fff' : '#11151c'}" stroke="${pale ? '#11151c' : '#f3f5f8'}" stroke-width="2"/>`;
+    return s + `<circle cx="50" cy="50" r="${7 + n % 4 * 2}" fill="${pale ? '#11151c' : '#fff'}"/>`;
+  };
+  const rows = document.querySelectorAll('#sets div div'), fix = $('fix');
+  let leaking = false;
+  const draw = () => {
+    leaking = !leaking;
+    rows.forEach((row, r) => row.innerHTML = Array.from({ length: 8 }, (_, i) => `<svg viewBox="0 0 100 100" aria-hidden="true"${leaking && r ? ' class="same"' : ''}>${flower(leaking ? i : r * 8 + i)}</svg>`).join(''));
+    $('score').textContent = leaking ? '~1.0' : '0.9837';
+    $('why').textContent = leaking ? 'Every set held the same photos, so the model was graded on what it had memorized.' : 'Best test accuracy after the fix and retraining, on photos the model had never seen.';
+    fix.textContent = leaking ? 'Separate the photos' : 'Show the leak again';
+  };
+  fix.onclick = draw;
+  draw();
+}
+</script>
+</body>
+</html>

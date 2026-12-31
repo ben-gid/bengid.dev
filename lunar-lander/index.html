@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunar Lander, by Benyamin Gidanian</title>
+<meta name="description" content="A Deep Q-Network that taught itself to land a spacecraft.">
+<meta property="og:title" content="Lunar Lander, by Benyamin Gidanian">
+<meta property="og:description" content="A Deep Q-Network that taught itself to land a spacecraft.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bengid.dev/lunar-lander/">
+<link rel="canonical" href="https://bengid.dev/lunar-lander/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="../assets/sora-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+video { display: block; width: 100%; height: auto; border-radius: .75rem; background: #000; }
+</style>
+</head>
+<body>
+<a class="button skip" href="#main">Skip to the project</a>
+<nav class="top" aria-label="Site"><a href="../">Benyamin Gidanian</a><a href="../#more">All work</a></nav>
+<main class="project" id="main">
+<section>
+  <h1>Lunar Lander</h1>
+  <p class="lede">Learns to land a spacecraft by trial and error.</p>
+</section>
+<section>
+  <div class="board">
+    <video id="flight" src="../assets/lander.mp4" poster="../assets/lander.webp" width="608" height="400" muted loop playsinline controls aria-label="The trained agent steering a purple lander down between two flags."></video>
+    <p>The trained agent landing between the flags. Nobody wrote rules for it: it only got points for landing well and lost them for crashing.</p>
+  </div>
+</section>
+<section>
+  <ul class="rows" style="margin-top:0">
+    <li><div><h2>What it sees</h2><p>8 numbers, including its position, speed, angle and whether each leg is touching the ground.</p></div></li>
+    <li><div><h2>What it can do</h2><p>Fire the main engine, fire the left or right thruster, or do nothing.</p></div></li>
+    <li><div><h2>Network</h2><p>Two layers of 64 neurons that score each of the four actions.</p></div></li>
+    <li><div><h2>Learning</h2><p>It replays random moments from up to 100,000 past steps. A second, slowly updated network keeps its targets steady.</p></div></li>
+    <li><div><h2>Finish line</h2><p>Training stops once the average of the last 100 flights reaches 200 points, the usual mark for solving this game.</p></div></li>
+    <li><div><h2>Source</h2><p>Adapted from an exercise in Andrew Ng’s Machine Learning Specialization, using the LunarLander-v3 game from Gymnasium.</p></div></li>
+    <li><div><h2>Built with</h2><p>TensorFlow, Keras, Gymnasium</p></div></li>
+  </ul>
+  <div class="links"><a class="button" href="https://github.com/ben-gid/LunarLander">See the code</a></div>
+  <div class="links"><a href="../crossword/">Next: Crossword Generator</a></div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!still) $('flight').play().catch(() => {});
+</script>
+</body>
+</html>

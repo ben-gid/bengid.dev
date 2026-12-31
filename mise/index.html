@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mise, by Benyamin Gidanian</title>
+<meta name="description" content="A recipe app for iPhone and Android that writes, imports and scales recipes.">
+<meta property="og:title" content="Mise, by Benyamin Gidanian">
+<meta property="og:description" content="A recipe app for iPhone and Android that writes, imports and scales recipes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bengid.dev/mise/">
+<link rel="canonical" href="https://bengid.dev/mise/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="../assets/sora-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="button skip" href="#main">Skip to the project</a>
+<nav class="top" aria-label="Site"><a href="../">Benyamin Gidanian</a><a href="../#more">All work</a></nav>
+<main class="project" id="main">
+<section>
+  <h1>Mise</h1>
+  <p class="lede">Turns a sentence, a link or a cookbook photo into a recipe.</p>
+</section>
+<section class="fill">
+  <div class="phones">
+    <figure><img src="../assets/mise/recipe.webp" width="720" height="1280" alt="A shakshuka recipe in Mise, with its photo, description, servings and time."><figcaption>Every recipe in one place</figcaption></figure>
+    <figure><img src="../assets/mise/scale.webp" width="720" height="1280" alt="Mise with the recipe scaled to 8 servings and a checklist of ingredients."><figcaption>Scale it, and every amount follows</figcaption></figure>
+    <figure><img src="../assets/mise/method.webp" width="720" height="1280" alt="Mise’s cooking steps, with amounts in green and a timer button on each step."><figcaption>Steps with their own timers</figcaption></figure>
+    <figure><img src="../assets/mise/import.webp" width="720" height="1280" alt="Mise’s import screen, for a recipe link or a photo of a cookbook page."><figcaption>Import from a link or a photo</figcaption></figure>
+  </div>
+</section>
+<section>
+  <ul class="rows" style="margin-top:0">
+    <li><div><h2>Status</h2><p>In closed testing on Google Play, and submitted to the App Store in December 2026.</p></div></li>
+    <li><div><h2>Keeping AI in line</h2><p>Claude writes the recipes. Each one is checked against a JSON Schema before it is saved, so a malformed recipe never gets in.</p></div></li>
+    <li><div><h2>Versions</h2><p>Every change to a recipe is kept, so you can go back to the one that worked.</p></div></li>
+    <li><div><h2>How it was built</h2><p>I set the specs and questioned or suggested architecture. Claude Code wrote the code, much of it from feature requests. It has more than 450 tests.</p></div></li>
+    <li><div><h2>Built with</h2><p>Flutter, FastAPI, Claude API, Supabase, RevenueCat</p></div></li>
+  </ul>
+  <p>The code is private.</p>
+  <div class="links"><a href="../ml-fundamentals/">Next: ML Fundamentals</a></div>
+</section>
+</main>
+</body>
+</html>

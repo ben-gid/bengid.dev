@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baker’s Calculator, by Benyamin Gidanian</title>
+<meta name="description" content="A bread calculator for bakers, running in your browser.">
+<meta property="og:title" content="Baker’s Calculator, by Benyamin Gidanian">
+<meta property="og:description" content="A bread calculator for bakers, running in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bengid.dev/bakers-calculator/">
+<link rel="canonical" href="https://bengid.dev/bakers-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="../assets/sora-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.phone { width: min(100%, 25rem); aspect-ratio: 400 / 780; margin-inline: auto; border: 1px solid #8b95a5; border-radius: 1.75rem; overflow: hidden; background: #eff2e9; }
+.phone img, .phone iframe { display: block; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<a class="button skip" href="#main">Skip to the project</a>
+<nav class="top" aria-label="Site"><a href="../">Benyamin Gidanian</a><a href="../#more">All work</a></nav>
+<main class="project" id="main">
+<section>
+  <h1>Baker’s Calculator</h1>
+  <p class="lede">Works out a bread recipe from baker’s percentages, then plans the bake.</p>
+</section>
+<section>
+  <div class="board">
+    <div class="phone" id="phone"><img src="../assets/bakers.webp" width="800" height="1560" alt="Baker’s Calculator’s home screen, with buttons to start a new dough or suggest a recipe."></div>
+    <div>
+      <p>This is the real app. It runs here in your browser.</p>
+      <button class="button" type="button" id="open" style="margin:1.5rem 0">Open the calculator</button>
+      <p style="margin-top:1rem">It’s about a 3 MB download. Recipes you save here last until you close the page, and reminders only work in the phone app.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <ul class="rows" style="margin-top:0">
+    <li><div><h2>Three doughs</h2><p>Yeast, sourdough and preferment. For the last two, you give the finished weight and it works out the flour.</p></div></li>
+    <li><div><h2>Scaling</h2><p>By number of loaves, by dough weight, or by the flour you have.</p></div></li>
+    <li><div><h2>Timeline</h2><p>Plans every step from a start time, or backward from when you want bread.</p></div></li>
+    <li><div><h2>Built-in recipes</h2><p>17 to start from. Everything stays on your device.</p></div></li>
+    <li><div><h2>How it was built</h2><p>I wrote the first version by hand. Claude Code rewrote it, and every result from my original is kept as a test, apart from two deliberate corrections.</p></div></li>
+    <li><div><h2>Built with</h2><p>Flutter, Dart, Riverpod</p></div></li>
+  </ul>
+  <div class="links"><a class="button plain" href="https://github.com/ben-gid/Baker-s-Calculator">See the code</a></div>
+  <div class="links"><a href="../lens-finding/">Next: Lens Finding</a></div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('open').onclick = () => {
+  const app = document.createElement('iframe');
+  app.src = 'app/'; app.title = 'Baker’s Calculator';
+  $('phone').replaceChildren(app);
+  $('open').hidden = true;
+  app.focus();
+};
+</script>
+</body>
+</html>

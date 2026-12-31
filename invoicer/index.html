@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoicer, by Benyamin Gidanian</title>
+<meta name="description" content="Invoicing and stock software in use at a family wholesale business.">
+<meta property="og:title" content="Invoicer, by Benyamin Gidanian">
+<meta property="og:description" content="Invoicing and stock software in use at a family wholesale business.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bengid.dev/invoicer/">
+<link rel="canonical" href="https://bengid.dev/invoicer/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="../assets/sora-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="button skip" href="#main">Skip to the project</a>
+<nav class="top" aria-label="Site"><a href="../">Benyamin Gidanian</a><a href="../#more">All work</a></nav>
+<main class="project" id="main">
+<section>
+  <h1>Invoicer</h1>
+  <p class="lede">Invoicing and stock software, in use at a family wholesale business.</p>
+</section>
+<section>
+  <figure><img class="shot" src="../assets/invoicer-invoices.webp" width="1600" height="1025" alt="Invoicer’s invoice list, with each invoice’s customer, dates, status, total and amount owed."></figure>
+  <figure style="margin-top:2rem"><img class="shot" src="../assets/invoicer-invoice.webp" width="1600" height="1025" loading="lazy" alt="One invoice in Invoicer: four products, the total, a part payment and the balance due.">
+  <figcaption>The real app, filled with a made-up business.</figcaption></figure>
+</section>
+<section>
+  <ul class="rows" style="margin-top:0">
+    <li><div><h2>What it covers</h2><p>Purchase orders, vendor bills, quotes, sales orders, invoices, credit notes and payments.</p></div></li>
+    <li><div><h2>Stock</h2><p>Each sale uses the oldest stock first, so every invoice knows what its goods cost. Voids and returns replay the original stock movements.</p></div></li>
+    <li><div><h2>AI assistant</h2><p>Looks up records and drafts orders and stock counts. A person reviews every draft.</p></div></li>
+    <li><div><h2>Requirements</h2><p>I worked them out from the business’s 1990s desktop system and six years of its records.</p></div></li>
+    <li><div><h2>How it was built</h2><p>I set the specs and questioned or suggested architecture. Claude Code wrote the code, much of it from feature requests. It has more than 850 tests.</p></div></li>
+    <li><div><h2>Built with</h2><p>Django, PostgreSQL, htmx, Alpine.js, MCP, Playwright, Google Cloud Run</p></div></li>
+  </ul>
+  <p>The code is private.</p>
+  <div class="links"><a href="../mise/">Next: Mise</a></div>
+</section>
+</main>
+</body>
+</html>

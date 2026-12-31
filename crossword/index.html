@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossword Generator, by Benyamin Gidanian</title>
+<meta name="description" content="A program that fills crossword grids by constraint solving.">
+<meta property="og:title" content="Crossword Generator, by Benyamin Gidanian">
+<meta property="og:description" content="A program that fills crossword grids by constraint solving.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bengid.dev/crossword/">
+<link rel="canonical" href="https://bengid.dev/crossword/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="../assets/sora-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.grid { display: grid; gap: 3px; width: 100%; background: var(--ink); padding: 3px; border-radius: .5rem; container-type: inline-size; }
+.grid i { aspect-ratio: 1; display: grid; place-items: center; font-style: normal; font-weight: 500; line-height: 1; font-size: calc(58cqw / var(--n)); }
+.grid .open { background: #fff; }
+.grid .now { background: var(--marker); color: var(--on); }
+.grid .bad { background: #f3c4bd; }
+</style>
+</head>
+<body>
+<a class="button skip" href="#main">Skip to the project</a>
+<nav class="top" aria-label="Site"><a href="../">Benyamin Gidanian</a><a href="../#more">All work</a></nav>
+<main class="project" id="main">
+<section>
+  <h1>Crossword Generator</h1>
+  <p class="lede">Fills a crossword grid from a list of words.</p>
+</section>
+<section>
+  <div class="board">
+    <div class="grid" id="grid" role="img" aria-label="A crossword grid being filled in."></div>
+    <div>
+      <div class="switch" role="group" aria-label="Word list" style="width:fit-content">
+        <button type="button" data-run="0" aria-pressed="true">51 words</button>
+        <button type="button" data-run="1" aria-pressed="false">3,000 words</button>
+      </div>
+      <p class="status score-line" id="say" style="min-height:4.5em"></p>
+      <button class="button" type="button" id="again">Play again</button>
+      <p style="margin-top:1.5rem">A recording of my solver’s real steps, slowed down.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <ul class="rows" style="margin-top:0">
+    <li><div><h2>Length first</h2><p>It throws out every word that doesn’t fit its slot.</p></div></li>
+    <li><div><h2>Then crossings</h2><p>Where two words cross, their letters must match. It removes words that can’t match anything on the other side (the AC-3 algorithm).</p></div></li>
+    <li><div><h2>Then a search</h2><p>It fills the slot with the fewest words left, and starts with the word that limits its neighbors least. If it gets stuck, it backs up.</p></div></li>
+    <li><div><h2>Source</h2><p>A project from CS50’s Introduction to AI with Python. The course supplied the grid and drawing code; I wrote the solver.</p></div></li>
+    <li><div><h2>Built with</h2><p>Python</p></div></li>
+  </ul>
+  <div class="links"><a class="button" href="https://github.com/ben-gid/Crossword">See the code</a></div>
+  <div class="links"><a href="../bakers-calculator/">Next: Baker’s Calculator</a></div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+{
+  // steps recorded from generate.py: [slot, word, did it fit]
+  const RUNS = [{"words":51,"grid":["##############","#######_####_#","#____________#","#_#####_####_#","#_##_____###_#","#_#####_####_#","#_###______#_#","#######_####_#","##############"],"vars":[[1,7,1,7],[1,12,1,7],[2,1,0,12],[2,1,1,5],[4,4,0,5],[6,5,0,6]],"ev":[["len",[5,5,4,10,10,5]],["ac3",[1,2,1,1,1,2]],[0,"MINIMAX",1],[2,"INTELLIGENCE",1],[3,"INFER",1],[4,"LOGIC",1],[1,"RESOLVE",1],[5,"REASON",1]]},{"words":3000,"grid":["######_","____##_","_##____","_##_##_","_##_##_","#___##_"],"vars":[[0,6,1,6],[1,0,0,4],[1,0,1,4],[1,3,1,5],[2,3,0,4],[5,1,0,3]],"ev":[["len",[491,502,502,483,502,174]],["ac3",[414,502,502,382,490,169]],[5,"PIE",1],[3,"ESSAY",0],[3,"ELITE",1],[0,"AGENCY",1],[4,"HOLY",0],[4,"MALE",0],[4,"LOSE",1],[1,"SIGN",0],[1,"SHOE",1],[2,"HOLY",0],[2,"MALE",0],[2,"LOSE",0],[2,"VIEW",0],[2,"MESS",0],[2,"TEXT",0],[2,"UNIT",0],[2,"TRIP",0],[2,"LEFT",0],[2,"FADE",0],[2,"WINE",0],[2,"HATE",0],[2,"TWIN",0],[2,"FILM",0],[2,"BOMB",0],[2,"FOUR",0],[2,"KISS",0],[2,"BOSS",0],[2,"MORE",0],[2,"PLAY",0],[2,"BEND",0],[2,"PATH",0],[2,"PEER",0],[2,"RARE",0],[2,"CROP",0],[2,"USER",0],[2,"SIGN",1]]}];
+  const grid = $('grid'), say = $('say');
+  let turn = 0;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const play = async n => {
+    const me = ++turn, run = RUNS[n], wide = run.grid[0].length, cells = [];
+    grid.style.setProperty('--n', wide);
+    grid.style.gridTemplateColumns = `repeat(${wide}, minmax(0, 1fr))`;
+    grid.style.maxWidth = wide < 10 ? '26rem' : '';
+    grid.replaceChildren(...run.grid.flatMap((row, y) => [...row].map((c, x) => { const i = document.createElement('i'); if (c === '_') i.className = 'open'; (cells[y] ??= [])[x] = i; return i; })));
+    const slot = ([y, x, down, len]) => Array.from({ length: len }, (_, k) => cells[y + (down ? k : 0)][x + (down ? 0 : k)]);
+    const placed = {}, sum = a => a.reduce((s, v) => s + v, 0).toLocaleString('en-US');
+    const paint = () => {
+      cells.flat().forEach(c => { c.textContent = ''; c.classList.remove('now', 'bad'); });
+      for (const [v, word] of Object.entries(placed)) slot(run.vars[v]).forEach((c, k) => c.textContent = word[k]);
+    };
+    let misses = 0;
+    for (const e of run.ev) {
+      if (e[0] === 'len') say.textContent = `${run.words.toLocaleString('en-US')} words for ${run.vars.length} slots. By length, ${sum(e[1])} choices are left.`;
+      else if (e[0] === 'ac3') say.textContent = `After checking the crossings, ${sum(e[1])} choices are left.`;
+      else {
+        const [v, word, ok] = e;
+        paint();
+        slot(run.vars[v]).forEach((c, k) => { c.textContent = word[k]; c.classList.add(ok ? 'now' : 'bad'); });
+        if (ok) placed[v] = word; else misses++;
+        say.textContent = ok ? `${word} fits.` : `${word} doesn’t fit.`;
+      }
+      if (!still) await wait(typeof e[0] === 'string' ? 2000 : e[2] ? 900 : 260);
+      if (me !== turn) return;
+    }
+    paint();
+    say.textContent = misses ? `Solved, after ${misses} words that didn’t fit.` : 'Solved without a wrong guess. The checks had already done most of the work.';
+  };
+  let pick = 0;
+  document.querySelectorAll('[data-run]').forEach(b => b.onclick = () => {
+    pick = +b.dataset.run; document.querySelectorAll('[data-run]').forEach(o => o.ariaPressed = String(o === b)); play(pick);
+  });
+  $('again').onclick = () => play(pick);
+  play(0);
+}
+</script>
+</body>
+</html>

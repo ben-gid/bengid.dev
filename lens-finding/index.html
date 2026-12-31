@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lens Finding, by Benyamin Gidanian</title>
+<meta name="description" content="A model that finds gravitational lenses in telescope images, scoring 0.9887 AUROC.">
+<meta property="og:title" content="Lens Finding, by Benyamin Gidanian">
+<meta property="og:description" content="A model that finds gravitational lenses in telescope images, scoring 0.9887 AUROC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bengid.dev/lens-finding/">
+<link rel="canonical" href="https://bengid.dev/lens-finding/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="../assets/sora-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.sky { position: relative; height: min(78svh, 46rem); margin: 2rem calc(var(--side) * -1) 0; overflow: clip; }
+.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mass { position: absolute; left: 0; top: 0; width: 4.5rem; height: 4.5rem; margin: -2.25rem 0 0 -2.25rem; padding: 0; border: 0; border-radius: 50%; background: none; cursor: grab; touch-action: none; }
+.mass::before { content: ''; position: absolute; inset: .95rem; border-radius: 50%; background: var(--marker); border: 2px solid var(--ink); }
+.mass:active { cursor: grabbing; }
+@media (max-width: 800px) { .sky { height: 66svh; } }
+</style>
+</head>
+<body>
+<a class="button skip" href="#main">Skip to the project</a>
+<nav class="top" aria-label="Site"><a href="../">Benyamin Gidanian</a><a href="../#more">All work</a></nav>
+<main class="project" id="main">
+<section>
+  <h1>Lens Finding</h1>
+  <p class="lede">Finds galaxies whose gravity bends the light behind them.</p>
+</section>
+<section style="padding-bottom:0">
+  <h2>How a lens forms</h2>
+  <div class="sky" id="sky">
+    <canvas id="plate" role="img" aria-label="A simulated galaxy on a white sky, stretched into arcs by the gravity of a nearer galaxy."></canvas>
+    <button class="mass" type="button" id="mass" aria-label="Nearer galaxy. Move it with the arrow keys." aria-describedby="hint"></button>
+  </div>
+  <p class="caption"><span id="hint" aria-live="polite">A nearer galaxy drifts in front of a distant one, and bends its light into a ring.</span><br><small>A simulation of the physics, not the model’s output. The sky is inverted, as on an astronomer’s plate.</small></p>
+</section>
+<section>
+  <ul class="rows" style="margin-top:0">
+    <li><div><h2>Data</h2><p>28,675 ordinary galaxies and 1,730 lenses to train on. Each image is 64 by 64 pixels, through three telescope filters.</p></div></li>
+    <li><div><h2>Rare lenses</h2><p>There were 16.6 ordinary images for every lens. I showed the model lenses more often and penalized missed ones more.</p></div></li>
+    <li><div><h2>Training</h2><p>ConvNeXt-Tiny, pretrained on everyday photos. I trained the last layer first, then the whole network. Images were only flipped and rotated, because color carries physical meaning here.</p></div></li>
+    <li><div><h2>Result</h2><p>0.9887 AUROC for ConvNeXt-Tiny and 0.980 for EfficientNet-B0. A network designed for this task has reported 0.995.</p></div></li>
+    <li><div><h2>Limits</h2><p>The test images also chose the best training round, so the score may be slightly high.</p></div></li>
+    <li><div><h2>Source</h2><p>Data and task from ML4SCI’s DeepLense project, as its 2026 Google Summer of Code evaluation test.</p></div></li>
+  </ul>
+  <div class="links"><a class="button" href="https://github.com/ben-gid/deeplense_tests">See the code</a></div>
+  <div class="links"><a href="../flowers/">Next: Flower Classifier</a></div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+{
+  const sky = $('sky'), plate = $('plate'), mass = $('mass'), pen = plate.getContext('2d');
+  let w, h, k, light, image, einstein, target, queued, done;
+  const at = { x: 0, y: 0 };
+
+  const draw = () => {
+    queued = false;
+    const mx = at.x * w, my = at.y * h, out = new Uint32Array(image.data.buffer), soft = (einstein * .06) ** 2;
+    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
+      const dx = x - mx, dy = y - my, pull = einstein / Math.sqrt(dx * dx + dy * dy + soft);
+      const sx = x - dx * pull, sy = y - dy * pull, x0 = Math.floor(sx), y0 = Math.floor(sy);
+      let v = 0;
+      if (x0 >= 0 && y0 >= 0 && x0 < w - 1 && y0 < h - 1) {
+        const fx = sx - x0, fy = sy - y0, j = y0 * w + x0;
+        v = (light[j] * (1 - fx) + light[j + 1] * fx) * (1 - fy) + (light[j + w] * (1 - fx) + light[j + w + 1] * fx) * fy;
+      }
+      // white paper to ink #11151c
+      out[i] = 0xff000000 | (255 - 227 * v) << 16 | (255 - 234 * v) << 8 | (255 - 238 * v);
+    }
+    pen.putImageData(image, 0, 0);
+    mass.style.transform = `translate(${mx / k}px, ${my / k}px)`;
+  };
+  const move = (x, y) => { at.x = Math.min(.96, Math.max(.04, x)); at.y = Math.min(.94, Math.max(.06, y)); if (!queued) { queued = true; requestAnimationFrame(draw); } };
+
+  // from upper left to dead centre, where the light closes into a ring
+  const place = t => { const off = einstein * 1.5 * (1 - t); move((target.x - off) / w, (target.y - off * .6) / h); };
+  const play = () => {
+    let from;
+    const tick = now => {
+      if (done) return;
+      from ??= now;
+      const t = Math.min(1, (now - from) / 4500);
+      if (t === 1) done = true;
+      place(t * t * (3 - 2 * t));
+      if (!done) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const size = () => {
+    const box = sky.getBoundingClientRect();
+    k = Math.min(devicePixelRatio || 1, 2, Math.sqrt(9e5 / (box.width * box.height)));   // at most 0.9 megapixels, so a drag stays smooth
+    w = plate.width = Math.round(box.width * k);
+    h = plate.height = Math.round(box.height * k);
+    image = pen.createImageData(w, h);
+    light = new Float32Array(w * h);
+    einstein = Math.min(w, h) * .27;
+    target = { x: w * (box.width > 800 ? .56 : .54), y: h * .44 };
+    if (still || done) place(1); else place(0);
+    const galaxy = (cx, cy, r, squash, turn, bright, arms) => {
+      const c = Math.cos(turn), s = Math.sin(turn), reach = r * 4;
+      for (let y = Math.max(0, cy - reach | 0); y < Math.min(h, cy + reach); y++) for (let x = Math.max(0, cx - reach | 0); x < Math.min(w, cx + reach); x++) {
+        const u = (x - cx) * c + (y - cy) * s, v = ((y - cy) * c - (x - cx) * s) / squash, d = Math.hypot(u, v) / r;
+        const swirl = arms ? .62 + .38 * Math.cos(2 * Math.atan2(v, u) - 5 * Math.log(d + .25)) : 1;
+        light[y * w + x] += bright * Math.exp(-1.25 * d) * (1 + (swirl - 1) * Math.min(1, d)) * Math.max(0, 1 - d / 4);
+      }
+    };
+    let seed = 7;
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (let n = 0; n < 80; n++) galaxy(rnd() * w, rnd() * h, (1.4 + rnd() ** 3 * 6) * k, .35 + rnd() * .65, rnd() * 3.1, .5 + rnd() * .7);
+    galaxy(target.x, target.y, einstein * .27, .62, .5, 2.2, true);
+    for (let i = 0; i < light.length; i++) light[i] = 1 - Math.exp(-light[i]);   // like film, so bright cores keep their shape
+    draw();
+  };
+
+  let grab;
+  mass.onpointerdown = e => { done = true; mass.setPointerCapture(e.pointerId); grab = { x: e.clientX, y: e.clientY, ax: at.x, ay: at.y }; };
+  mass.onpointermove = e => { if (grab) move(grab.ax + (e.clientX - grab.x) * k / w, grab.ay + (e.clientY - grab.y) * k / h); };
+  mass.onpointerup = mass.onpointercancel = () => grab = null;
+  mass.onkeydown = e => {
+    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (step) { e.preventDefault(); done = true; move(at.x + step[0] * 14 * k / w, at.y + step[1] * 14 * k / h); }
+  };
+  let width;
+  // a phone's address bar changes the height as you scroll, so only a new width redraws the sky
+  new ResizeObserver(([e]) => { if (e.contentRect.width !== width) { width = e.contentRect.width; size(); } }).observe(sky);
+  if (!still) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); play(); } }, { threshold: .6 }).observe(sky);
+}
+</script>
+</body>
+</html>
