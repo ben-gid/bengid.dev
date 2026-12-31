@@ -26,6 +26,9 @@ header nav a:hover { text-decoration: underline; }
 header h1 { align-self: center; padding: 2rem 0; }
 .intro { display: flex; flex-wrap: wrap; gap: 1.75rem 4rem; justify-content: space-between; align-items: end; }
 .intro .lede { max-width: 25em; color: var(--ink); }
+.down { display: inline-block; margin-left: .75em; }
+@media (prefers-reduced-motion: no-preference) { .down { animation: down 2.2s ease-in-out infinite; } }
+@keyframes down { 0%, 60%, 100% { translate: 0 -.06em; } 30% { translate: 0 .22em; } }
 
 section h2 + .lede { color: var(--ink); margin-top: 1.25rem; }
 
@@ -95,10 +98,10 @@ textarea::placeholder { color: #667080; }
 #contact h2 { max-width: 13em; }
 #contact .links { margin-top: 2.5rem; }
 
+@media (max-width: 480px) { .intro .links a:last-child { display: none; } }   /* the menu has the resume too */
 @media (max-width: 800px) {
   .try, #hybete { grid-template-columns: minmax(0, 1fr); }
   #apps .two { gap: 4rem; }
-  header nav.links { justify-content: space-between; gap: 0; font-size: .9375rem; }
   .read { line-height: 1.9; }
   .stage { margin-top: 1.5rem; }
   .stage img { height: auto; width: 43%; }
@@ -115,16 +118,16 @@ textarea::placeholder { color: #667080; }
 
 <header>
   <nav class="links" aria-label="Page">
-    <a href="#demo">PII model</a>
-    <a href="#hybete">Hybete</a>
-    <a href="#work">Research</a>
+    <a href="#demo">Projects</a>
+    <a href="Resume.pdf">Resume</a>
     <a href="#contact">Contact</a>
   </nav>
   <h1>Benyamin <br>Gidanian</h1>
   <div class="intro">
     <p class="lede">Applied ML and AI engineer in Los Angeles. I train models, put them into production and build the apps around them.</p>
     <div class="links">
-      <a class="button" href="mailto:bgidanian@gmail.com">Email me</a>
+      <a class="button" href="#demo">See projects<span class="down" aria-hidden="true">↓</span></a>
+      <a href="mailto:bgidanian@gmail.com">Email me</a>
       <a href="Resume.pdf">Resume (PDF)</a>
     </div>
   </div>
